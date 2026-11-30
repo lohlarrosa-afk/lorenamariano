@@ -5,12 +5,21 @@
      neutro + Bootzy grunge; entrou um preto mais frio com texto creme e
      título em serifa fina editorial (Fraunces, via Google Fonts — a
      fonte da referência, "PP Editorial Old", é paga, então troquei por
-     uma gratuita de espírito parecido). O rosa vibrante da referência foi
-     testado e trocado de volta pelo amarelo da marca (pedido dela em
-     29/10/2026) — então o acento de botão/link voltou a ser o mesmo
-     amarelo de sempre, só que agora sobre o preto mais frio.
+     uma gratuita de espírito parecido).
+     Cor de destaque trocada em 30/11/2026, a pedido dela: "cor de
+     contraste" #f83700 (vermelho-laranja vibrante) no lugar do amarelo
+     #f6d512 — o amarelo não existe mais em lugar nenhum do site. O
+     fundo escuro CONTINUA o mesmo preto frio de antes (ela foi
+     explícita: só o destaque muda, não o fundo — primeira tentativa
+     trocou o --bg pra um marrom derivado da "cor complementar" #47130e
+     que ela também mandou, e ela pediu pra desfazer isso).
      --light-bg/--light-ink: seções claras alternadas (igual à
-     referência, que intercala preto e cinza-claro entre hero e serviços). */
+     referência) — não mudaram. --accent-on-light usa a tal "cor
+     complementar" (#47130e, marrom-avermelhado escuro): o #f83700 puro
+     como TEXTO sobre o fundo claro passa perto do mínimo de contraste
+     (AA), e esse marrom dá leitura confortável mantendo a família de
+     cor; --accent continua o tom vibrante em botão preenchido e sobre o
+     fundo escuro, onde o contraste não é problema. */
   :root{
     color-scheme: dark;
     --bg:#050508;
@@ -19,20 +28,15 @@
     --ink:#D8D5CC;
     --muted:#8C8A82;
     --line:rgba(216,213,204,.14);
-    --accent:#f6d512;
-    --accent-ink:#101011;
+    --accent:#F83700;
+    --accent-ink:#FFFFFF;
 
     --light-bg:#EBE9E3;
     --light-surface:#DFDCD4;
     --light-ink:#0A0A0A;
     --light-muted:#6B695F;
     --light-line:rgba(10,10,10,.12);
-    /* amarelo puro (--accent) não tem contraste o suficiente como TEXTO
-       sobre o fundo claro das seções "svc-light" — essa versão mais
-       escura (dourado) é só pra link/texto em cima de --light-bg;
-       --accent continua o amarelo puro em botão preenchido e sobre o
-       fundo escuro, onde o contraste não é problema. */
-    --accent-on-light:#8A6D08;
+    --accent-on-light:#47130E;
 
     --band-bg:#0D0D11;
     --band-ink:#D8D5CC;
@@ -147,8 +151,8 @@
   .btn:hover .ico{transform:translateX(3px)}
   .btn:active{transform:translateY(1px)}
   .btn-primary{background:var(--accent);color:var(--accent-ink)}
-  .btn-primary .ico{background:rgba(16,16,17,.14)}
-  .btn-primary:hover{box-shadow:0 10px 26px rgba(246,213,18,.36)}
+  .btn-primary .ico{background:rgba(255,255,255,.2)}
+  .btn-primary:hover{box-shadow:0 10px 26px rgba(248,55,0,.4)}
   .btn-ghost{border-color:var(--line);color:var(--ink);background:transparent}
   .btn-ghost .ico{background:var(--surface)}
   .btn-ghost:hover{border-color:var(--ink)}
@@ -518,7 +522,7 @@
   .marquee-set .m-dogao{height:46px}
   @keyframes slide{ to{ transform:translateX(-50%) } }
 
-  /* Marcador amarelo em texto de título. Não uso background-color porque o
+  /* Marcador de destaque (cor --accent) em texto de título. Não uso background-color porque o
      fundo de um inline pinta a caixa inteira da fonte, e fontes de título
      costumam ter caixa bem mais alta que as letras: virava um bloco
      pesado. O gradiente deixa eu controlar a altura e a posição da tarja
