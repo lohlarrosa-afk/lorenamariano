@@ -19,7 +19,16 @@
      como TEXTO sobre o fundo claro passa perto do mínimo de contraste
      (AA), e esse marrom dá leitura confortável mantendo a família de
      cor; --accent continua o tom vibrante em botão preenchido e sobre o
-     fundo escuro, onde o contraste não é problema. */
+     fundo escuro, onde o contraste não é problema.
+     Fontes trocadas em 30/11/2026: primeiro o texto/interface (saiu
+     Archivo/Inter, entrou Instrument Sans em --font-sans), depois os
+     títulos grandes também (saiu a serifa Fraunces, --font-display
+     agora é a mesma Instrument Sans) — ela achou os títulos serifados
+     grandes demais/destoando depois de ver o resto do site já em sans.
+     Fraunces não é mais carregada em nenhuma página. Furuko continua
+     separada, só no nome da hero e na assinatura "Lorena/Mariano" (ver
+     comentário dela mais abaixo) — não é afetada por nenhuma dessas
+     duas trocas. */
   :root{
     color-scheme: dark;
     --bg:#050508;
@@ -51,13 +60,14 @@
     --radius-lg:24px;
     --maxw:1240px;
 
-    --font-display:'Fraunces','Georgia',serif;
+    --font-display:'Instrument Sans',sans-serif;
     --font-sans:'Instrument Sans',sans-serif;
   }
 
-  /* Furuko: só no nome da hero (".hero-name"), a pedido dela em
-     29/10/2026 — não é o --font-display geral, o resto do site
-     continua em Fraunces. ATENÇÃO: o arquivo (fonts/Furuko.ttf) tem
+  /* Furuko: só no nome da hero (".hero-name") e na assinatura
+     "Lorena/Mariano" (".sc-sig-line"), a pedido dela em 29/10/2026 —
+     não é o --font-display geral, que desde 30/11/2026 é Instrument
+     Sans (era Fraunces). ATENÇÃO: o arquivo (fonts/Furuko.ttf) tem
      licença SÓ PARA USO PESSOAL (ver README da Funtype Foundry) — ela
      decidiu aplicar mesmo assim por enquanto e resolver a licença
      comercial depois. Não esquecer isso se for perguntada sobre a fonte
@@ -207,9 +217,10 @@
 
   /* ============ HERO ============
      Reconstruída em 29/10/2026 inspirada em barbarafroes.com: nome
-     gigante em serifa fina (Fraunces) partido em duas linhas, retrato
-     dela sobreposto no meio, linhas finas verticais de grid por trás de
-     tudo. Nas telas estreitas (ver RESPONSIVO) isso vira empilhado e
+     gigante partido em duas linhas (fonte Furuko desde 29/10/2026 — ver
+     comentário específico dela mais abaixo, era Fraunces originalmente),
+     retrato dela sobreposto no meio, linhas finas verticais de grid por
+     trás de tudo. Nas telas estreitas (ver RESPONSIVO) isso vira empilhado e
      estático — os cantos absolutos só fazem sentido com espaço sobrando
      ao redor, que não existe no celular. */
   .hero{
