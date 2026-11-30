@@ -499,6 +499,31 @@
      mesma coisa — aqui é aviso importante, não campo com erro. */
   .msp-disclaimer{color:#FF9E9E;font-weight:600;font-size:14px;line-height:1.6;max-width:62ch}
 
+  /* Campos de nome/contato da etapa final (desde 30/11/2026) — mesma
+     linguagem visual dos campos do site (tokens --field-*), nada
+     emprestado de biblioteca de formulário nenhuma. */
+  .msp-form{margin-top:28px}
+  .msp-field{margin-bottom:18px}
+  .msp-field label{
+    display:block;font-family:'Archivo',sans-serif;font-size:12px;font-weight:700;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;
+  }
+  .msp-field input{
+    width:100%;background:var(--field-bg);border:1px solid var(--field-line);
+    border-radius:var(--radius);padding:14px 16px;color:var(--ink);
+    font-family:'Inter',sans-serif;font-size:15px;
+  }
+  .msp-field input::placeholder{color:var(--field-placeholder)}
+  .msp-field input:focus{outline:none;border-color:var(--accent)}
+  /* Mensagem de sucesso/erro depois do envio — mesma caixa de contorno
+     dos cartões do site, cor muda conforme o resultado. */
+  .msp-feedback{
+    border:1px solid var(--field-line);border-radius:var(--radius);
+    padding:18px 20px;font-size:14.5px;line-height:1.6;color:var(--ink);
+  }
+  .msp-feedback-error{border-color:#FF9E9E;color:#FF9E9E}
+  .msp-feedback-error a{color:inherit;text-decoration:underline}
+
   /* ============ MARCAS ATENDIDAS ============ */
   .brands{background:var(--band-bg);color:var(--band-ink);padding:56px 0}
   .brands .label{color:var(--band-muted);text-align:center;display:block;margin-bottom:34px}
@@ -539,28 +564,15 @@
   /* Erro de campo — usado pelo wizard "Monte seu projeto" (etapas 1-3). */
   .field-error{font-size:12.5px;color:#FF9E9E}
 
-  /* ============ CTA FINAL / CONTATO ============
-     Sem formulário: o "Monte seu projeto" já pergunta o que a pessoa
-     precisa, então este encerramento é direto — um botão de WhatsApp e
-     os canais de contato, nada de repetir perguntas. A headline que
-     ficava aqui ("Seu time já tem uma história...") foi removida a
-     pedido dela em 29/10/2026. */
-  .cta-final{text-align:center}
-  .cta-final-wrap{max-width:900px;margin:0 auto}
-  .cta-final-actions{display:flex;justify-content:center}
-  .cta-final-channels{
-    display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;
-    margin-top:40px;padding-top:32px;border-top:1px solid var(--line);
-  }
-  .cta-final-channels a,.cta-final-channels span{
-    font-family:'Archivo',sans-serif;font-size:13px;font-weight:600;
-    letter-spacing:.03em;color:var(--muted);
-  }
-  .cta-final-channels a:hover{color:var(--ink)}
-
   /* ============ FOOTER ============
-     Quatro colunas: marca, navegação, contato e chamada. A coluna da marca é
-     a mais larga porque carrega a logo mais a descrição.
+     Reduzido pra três colunas em 30/11/2026 (marca, navegação, contato)
+     — a quarta coluna ("Vamos conversar", com botão de WhatsApp) e a
+     seção CTA Final/Contato dedicada saíram: a pedido dela, o WhatsApp
+     deixou de ser o caminho principal de contato (isso agora é o
+     formulário "#orcamento", logo depois da hero) e virou só mais uma
+     linha aqui, junto com e-mail e cidade. O rodapé agora é o "#contato"
+     da página (ver <footer id="contato">), pra quem clicar em "Contato"
+     no menu continuar caindo em algum lugar com sentido.
      Fundo claro desde 29/10/2026 (pedido dela: mesmo claro da seção
      Serviços) — por isso usa os tokens --light-* em vez de --ink/--muted/
      --surface/--line (que são pensados pro fundo escuro do resto do
@@ -568,7 +580,7 @@
      ela aparece na cor original (escura), visível sobre o fundo claro. */
   footer{padding:70px 0 32px;background:var(--light-bg);color:var(--light-ink)}
   .foot-grid{
-    display:grid;grid-template-columns:1.5fr 1fr 1.2fr 1.2fr;
+    display:grid;grid-template-columns:1.5fr 1fr 1.2fr;
     gap:clamp(32px,4vw,56px);margin-bottom:52px;
   }
   .foot-logo img{height:34px;width:auto}
@@ -586,7 +598,6 @@
   .foot-col a{transition:color .2s}
   .foot-col a:hover{color:var(--light-muted)}
   .foot-col p{color:var(--light-muted)}
-  .foot-cta p{font-size:15px;color:var(--light-muted);margin-bottom:20px;line-height:1.6}
   .foot-bottom{
     display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
     color:var(--light-muted);font-size:11.5px;font-family:'Archivo',sans-serif;font-weight:700;

@@ -56,7 +56,7 @@
       <a href="#servicos">Serviços</a>
       <a href="#sobre">Sobre</a>
       <a href="#contato">Contato</a>
-      <a href="#monte-seu-projeto" class="nav-cta">Monte seu projeto →</a>
+      <a href="#orcamento" class="nav-cta">Peça um orçamento →</a>
     </nav>
     <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
       <span></span><span></span><span></span>
@@ -110,10 +110,145 @@
   <p class="hero-quote reveal">
     O esporte já tem a atenção.<br />A gente dá direção.
   </p>
-  <a href="#contato" class="hero-work-link reveal">
+  <a href="#orcamento" class="hero-work-link reveal">
     Vamos trabalhar
     <span class="ico" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span>
   </a>
+</section>
+
+<!-- ============ ORÇAMENTO ============
+     Reconstruído em 30/11/2026, a pedido dela: o foco deixou de ser
+     "falar no WhatsApp" — agora é um formulário de briefing que ela
+     revisa depois e entra em contato; o WhatsApp vira só mais um canal,
+     complementar, lá no rodapé. Reposicionado pra logo depois da hero
+     (antes ficava quase no fim da página, depois de Depoimentos) a
+     pedido dela ("logo de início"). Mesmas 3 perguntas de sempre (quem é
+     você / o que precisa / sua demanda — opções em js/projeto-config.js,
+     não mexer aqui pra trocar isso), só a etapa final mudou: pede nome +
+     contato e envia de verdade por e-mail via Formspree
+     (https://formspree.io/f/xoedonoj, conta dela) em vez de abrir o
+     WhatsApp. Lógica de envio no script, perto do fim do arquivo
+     (função orcEnviar). -->
+<section id="orcamento" class="msp-section">
+  <div class="wrap">
+    <div class="svc-head reveal">
+      <span class="label label-rule">Peça um orçamento</span>
+      <h2 class="display h2">Tem um projeto esportivo?</h2>
+      <p class="lead">Conte um pouco sobre o seu projeto — eu dou uma olhada com calma e te chamo.</p>
+    </div>
+
+    <div class="msp-card reveal" id="mspCard">
+      <ol class="msp-steps" id="mspStepsNav" aria-label="Progresso do briefing">
+        <li data-step="1" aria-current="step">Quem é você</li>
+        <li data-step="2">O que precisa</li>
+        <li data-step="3">Sua demanda</li>
+        <li data-step="4">Enviar</li>
+      </ol>
+      <p class="visually-hidden" id="mspLiveRegion" aria-live="polite"></p>
+
+      <!-- ETAPA 1 -->
+      <div class="msp-step" data-step="1">
+        <span class="msp-eyebrow">Etapa 1 de 3</span>
+        <h3 class="msp-question" id="mspQ1">Quem é você?</h3>
+        <div class="msp-options" id="mspQuem" role="group" aria-labelledby="mspQ1"></div>
+        <p class="field-error" id="mspErr1" role="status"></p>
+        <div class="msp-actions">
+          <span></span>
+          <button type="button" class="btn btn-primary msp-next" data-next="2">
+            Continuar
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ETAPA 2 -->
+      <div class="msp-step" data-step="2" hidden>
+        <span class="msp-eyebrow">Etapa 2 de 3</span>
+        <h3 class="msp-question" id="mspQ2">O que você precisa?</h3>
+        <p class="msp-hint">Pode selecionar mais de um item — combine o que fizer sentido para o seu projeto.</p>
+        <div class="msp-options" id="mspServicos" role="group" aria-labelledby="mspQ2"></div>
+        <p class="field-error" id="mspErr2" role="status"></p>
+        <div class="msp-actions">
+          <button type="button" class="btn btn-ghost msp-back" data-back="1">
+            <span class="ico ico-back" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span>
+            Voltar
+          </button>
+          <button type="button" class="btn btn-primary msp-next" data-next="3">
+            Continuar
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ETAPA 3 -->
+      <div class="msp-step" data-step="3" hidden>
+        <span class="msp-eyebrow">Etapa 3 de 3</span>
+        <h3 class="msp-question" id="mspQ3">Como é sua demanda?</h3>
+        <div class="msp-options" id="mspFrequencia" role="group" aria-labelledby="mspQ3"></div>
+        <p class="field-error" id="mspErr3" role="status"></p>
+        <div class="msp-actions">
+          <button type="button" class="btn btn-ghost msp-back" data-back="2">
+            <span class="ico ico-back" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span>
+            Voltar
+          </button>
+          <button type="button" class="btn btn-primary msp-next" data-next="4">
+            Revisar e enviar
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- RESUMO / ENVIO -->
+      <div class="msp-step" data-step="4" hidden>
+        <span class="msp-eyebrow">Resumo do pedido</span>
+        <h3 class="msp-question" id="mspQ4">Deixe seu contato pra eu te responder.</h3>
+        <p class="msp-context" id="mspContexto"></p>
+
+        <div class="msp-recap" id="mspRecap" aria-label="Itens selecionados no briefing"></div>
+
+        <form id="orcamentoForm" class="msp-form" novalidate>
+          <input type="hidden" name="quem_e_voce" id="orcQuem" />
+          <input type="hidden" name="o_que_precisa" id="orcServicos" />
+          <input type="hidden" name="frequencia" id="orcFrequencia" />
+          <input type="hidden" name="_subject" value="Novo pedido de orçamento pelo site" />
+
+          <div class="msp-field">
+            <label for="orcNome">Seu nome</label>
+            <input type="text" id="orcNome" name="nome" autocomplete="name" required />
+          </div>
+          <div class="msp-field">
+            <label for="orcContato">WhatsApp ou e-mail</label>
+            <input type="text" id="orcContato" name="contato" autocomplete="tel" required />
+          </div>
+          <p class="field-error" id="mspErr4" role="status"></p>
+
+          <p class="msp-disclaimer">
+            Sem compromisso — eu recebo seu pedido e te chamo assim que puder
+            pra entender melhor e falar sobre valores.
+          </p>
+
+          <div class="msp-actions msp-actions-result">
+            <button type="button" class="btn btn-ghost msp-restart">Recomeçar</button>
+            <button type="submit" class="btn btn-primary" id="orcSubmit">
+              Enviar pedido
+              <span class="ico" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Fora do <form> de propósito: quando o envio dá certo, o JS
+             esconde o formulário inteiro (orcForm.hidden) — se essas
+             mensagens estivessem dentro dele, sumiriam junto. -->
+        <p class="msp-feedback" id="orcSuccess" role="status" hidden>
+          Pedido enviado! Recebi tudo certinho e vou te chamar em breve.
+        </p>
+        <p class="msp-feedback msp-feedback-error" id="orcError" role="alert" hidden>
+          Não consegui enviar agora — tenta de novo, ou me chama direto no
+          <a href="https://wa.me/5544999707173" target="_blank" rel="noopener">WhatsApp</a>.
+        </p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ============ QUEM JÁ CONFIOU ============
@@ -186,7 +321,7 @@
         <h3 class="svc-row-title">Design esportivo</h3>
         <div class="svc-row-desc">
           <p>Artes para redes sociais, jogos, campeonatos, anúncios e materiais de comunicação.</p>
-          <a href="#contato" class="svc-row-link">
+          <a href="#orcamento" class="svc-row-link">
             Faça um orçamento
             <span class="ico" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span>
           </a>
@@ -200,7 +335,7 @@
         <h3 class="svc-row-title">Conteúdo &amp; cobertura</h3>
         <div class="svc-row-desc">
           <p>Cobertura de partidas, stories, vídeos e conteúdos pra manter o projeto ativo dentro e fora de campo.</p>
-          <a href="#contato" class="svc-row-link">
+          <a href="#orcamento" class="svc-row-link">
             Faça um orçamento
             <span class="ico" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span>
           </a>
@@ -214,7 +349,7 @@
         <h3 class="svc-row-title">Marketing esportivo</h3>
         <div class="svc-row-desc">
           <p>Estratégia e construção de presença digital pra times, atletas e projetos esportivos.</p>
-          <a href="#contato" class="svc-row-link">
+          <a href="#orcamento" class="svc-row-link">
             Faça um orçamento
             <span class="ico" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span>
           </a>
@@ -224,8 +359,8 @@
   </div>
 
   <div class="wrap svc-cta reveal">
-    <a href="#monte-seu-projeto" class="btn btn-primary">
-      Monte seu projeto
+    <a href="#orcamento" class="btn btn-primary">
+      Peça um orçamento
       <span class="ico" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span>
     </a>
   </div>
@@ -281,107 +416,6 @@
 </section>
 -->
 
-<!-- ============ MONTE SEU PROJETO ============
-     Reconstruído em 29/10/2026: saiu o cálculo de preço (planos e
-     valores saíram do site inteiro, pedido dela) — virou um briefing
-     guiado que termina numa mensagem pronta pro WhatsApp, onde os
-     valores são consultados direto na conversa. Opções ficam em
-     js/projeto-config.js — edite ali pra trocar ou adicionar itens,
-     sem mexer neste arquivo. -->
-<section id="monte-seu-projeto" class="msp-section">
-  <div class="wrap">
-    <div class="svc-head reveal">
-      <span class="label label-rule">Ferramenta interativa</span>
-      <h2 class="display h2">Tem um projeto esportivo?</h2>
-      <p class="lead">Conte o que você precisa e fale comigo no WhatsApp pra consultar os valores.</p>
-    </div>
-
-    <div class="msp-card reveal" id="mspCard">
-      <ol class="msp-steps" id="mspStepsNav" aria-label="Progresso do briefing">
-        <li data-step="1" aria-current="step">Quem é você</li>
-        <li data-step="2">O que precisa</li>
-        <li data-step="3">Sua demanda</li>
-        <li data-step="4">Enviar</li>
-      </ol>
-      <p class="visually-hidden" id="mspLiveRegion" aria-live="polite"></p>
-
-      <!-- ETAPA 1 -->
-      <div class="msp-step" data-step="1">
-        <span class="msp-eyebrow">Etapa 1 de 3</span>
-        <h3 class="msp-question" id="mspQ1">Quem é você?</h3>
-        <div class="msp-options" id="mspQuem" role="group" aria-labelledby="mspQ1"></div>
-        <p class="field-error" id="mspErr1" role="status"></p>
-        <div class="msp-actions">
-          <span></span>
-          <button type="button" class="btn btn-primary msp-next" data-next="2">
-            Continuar
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span>
-          </button>
-        </div>
-      </div>
-
-      <!-- ETAPA 2 -->
-      <div class="msp-step" data-step="2" hidden>
-        <span class="msp-eyebrow">Etapa 2 de 3</span>
-        <h3 class="msp-question" id="mspQ2">O que você precisa?</h3>
-        <p class="msp-hint">Pode selecionar mais de um item — combine o que fizer sentido para o seu projeto.</p>
-        <div class="msp-options" id="mspServicos" role="group" aria-labelledby="mspQ2"></div>
-        <p class="field-error" id="mspErr2" role="status"></p>
-        <div class="msp-actions">
-          <button type="button" class="btn btn-ghost msp-back" data-back="1">
-            <span class="ico ico-back" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span>
-            Voltar
-          </button>
-          <button type="button" class="btn btn-primary msp-next" data-next="3">
-            Continuar
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span>
-          </button>
-        </div>
-      </div>
-
-      <!-- ETAPA 3 -->
-      <div class="msp-step" data-step="3" hidden>
-        <span class="msp-eyebrow">Etapa 3 de 3</span>
-        <h3 class="msp-question" id="mspQ3">Como é sua demanda?</h3>
-        <div class="msp-options" id="mspFrequencia" role="group" aria-labelledby="mspQ3"></div>
-        <p class="field-error" id="mspErr3" role="status"></p>
-        <div class="msp-actions">
-          <button type="button" class="btn btn-ghost msp-back" data-back="2">
-            <span class="ico ico-back" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span>
-            Voltar
-          </button>
-          <button type="button" class="btn btn-primary msp-next" data-next="4">
-            Revisar e enviar
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span>
-          </button>
-        </div>
-      </div>
-
-      <!-- RESUMO / ENVIO -->
-      <div class="msp-step" data-step="4" hidden>
-        <span class="msp-eyebrow">Resumo do pedido</span>
-        <h3 class="msp-question" id="mspQ4">Confirme e fale comigo no WhatsApp.</h3>
-        <p class="msp-context" id="mspContexto"></p>
-
-        <div class="msp-recap" id="mspRecap" aria-label="Itens selecionados no briefing"></div>
-
-        <p class="msp-disclaimer">
-          Sem valores por aqui — a gente consulta os valores certinhos direto
-          na conversa, olhando com calma o que o seu projeto precisa.
-        </p>
-
-        <div class="msp-actions msp-actions-result">
-          <button type="button" class="btn btn-ghost msp-restart">Recomeçar</button>
-          <button type="button" class="btn btn-primary" id="mspWhats">
-            Consultar valores no WhatsApp
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ============ EU VIVO O ESPORTE ============
      Reposicionada em 29/10/2026 pra logo abaixo de "Monte seu projeto",
      a pedido dela (antes ficava entre Serviços e Números). Evolução da
@@ -417,33 +451,10 @@
   </div>
 </section>
 
-<!-- ============ CTA FINAL / CONTATO ============
-     Sem formulário genérico: o "Monte seu projeto" já pergunta o que a
-     pessoa precisa e devolve uma estimativa, então pedir de novo aqui
-     (nome, o que precisa, prazo...) seria repetir a mesma coisa duas
-     vezes. Em vez disso, um encerramento direto — WhatsApp com mensagem
-     simples já preenchida, mais os canais de contato. -->
-<section id="contato" class="cta-final">
-  <div class="wrap cta-final-wrap reveal">
-    <div class="cta-final-actions">
-      <a id="ctaFinalWhats" href="#" class="btn btn-primary" target="_blank" rel="noopener">
-        Vamos trabalhar juntos
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span>
-      </a>
-    </div>
-    <div class="cta-final-channels">
-      <a href="https://wa.me/5544999707173" target="_blank" rel="noopener">(44) 99970-7173</a>
-      <a href="mailto:lohlarrosa@gmail.com">lohlarrosa@gmail.com</a>
-      <a href="https://instagram.com/lorenamariano" target="_blank" rel="noopener">@lorenamariano</a>
-      <span>Maringá, PR</span>
-    </div>
-  </div>
-</section>
-
 </main>
 
 <!-- ============ FOOTER ============ -->
-<footer>
+<footer id="contato">
   <div class="wrap">
     <div class="foot-grid">
 
@@ -471,24 +482,14 @@
         <a href="cases.html">Cases</a>
         <a href="#servicos">Serviços</a>
         <a href="#sobre">Sobre</a>
-        <a href="#contato">Contato</a>
-        <a href="#monte-seu-projeto">Monte seu projeto</a>
+        <a href="#orcamento">Peça um orçamento</a>
       </div>
 
       <div class="foot-col">
         <h3 class="label">Contato</h3>
         <a href="mailto:lohlarrosa@gmail.com">lohlarrosa@gmail.com</a>
-        <a href="https://wa.me/5544999707173" target="_blank" rel="noopener">(44) 99970-7173</a>
+        <a href="https://wa.me/5544999707173" target="_blank" rel="noopener">WhatsApp (44) 99970-7173</a>
         <p>Maringá, PR</p>
-      </div>
-
-      <div class="foot-col foot-cta">
-        <h3 class="label">Vamos conversar</h3>
-        <p>Me conta o seu jogo e eu respondo no WhatsApp.</p>
-        <a href="#contato" class="btn btn-primary">
-          Falar comigo
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span>
-        </a>
       </div>
 
     </div>
@@ -574,15 +575,7 @@
     document.querySelectorAll('.stat .num').forEach(function(el){ countObs.observe(el); });
   }
 
-  /* CTA final: WhatsApp com mensagem simples (sem repetir as perguntas do
-     Monte seu projeto — quem já sabe o que quer, fala direto). */
-  var ctaFinalWhats = document.getElementById('ctaFinalWhats');
-  if (ctaFinalWhats) {
-    var msgFinal = 'Oi, Lorena! Vim pelo site e quero conversar sobre um projeto.';
-    ctaFinalWhats.href = 'https://wa.me/5544999707173?text=' + encodeURIComponent(msgFinal);
-  }
-
-  /* Monte seu projeto: configurador em etapas.
+  /* Orçamento: configurador em etapas.
      Estado só em memória (sem localStorage) porque é um formulário
      de uma visita só; se a página recarregar, começa do zero.
      Serviços e valores vêm de window.PROJETO_CONFIG, definido em
@@ -691,21 +684,30 @@
       mspRestartBtn.addEventListener('click', function(){
         mspEstado = { quem: null, servicos: [], frequencia: null };
         mspCard.querySelectorAll('.msp-opt').forEach(function(b){ b.setAttribute('aria-pressed', 'false'); });
-        ['mspErr1', 'mspErr2', 'mspErr3'].forEach(function(id){ document.getElementById(id).textContent = ''; });
+        ['mspErr1', 'mspErr2', 'mspErr3', 'mspErr4'].forEach(function(id){ document.getElementById(id).textContent = ''; });
+        var orcFormReset = document.getElementById('orcamentoForm');
+        if (orcFormReset) {
+          orcFormReset.reset();
+          orcFormReset.hidden = false;
+          document.getElementById('orcSuccess').hidden = true;
+          document.getElementById('orcError').hidden = true;
+          var orcSubmitReset = document.getElementById('orcSubmit');
+          orcSubmitReset.disabled = false;
+        }
         mspIrPara(1, true);
       });
     }
 
     var MSP_SEGMENTO_TXT = { time: 'o seu time', atleta: 'a sua carreira', outro: 'o seu projeto' };
 
-    /* Monta o resumo (pills) e a mensagem do WhatsApp — sem preço
-       nenhum, só o briefing que a pessoa preencheu. Quem consulta os
-       valores é ela, direto na conversa. */
+    /* Monta o resumo (pills) e preenche os campos ocultos do formulário
+       com o que foi escolhido nas 3 etapas — isso é o que chega no
+       e-mail junto com nome/contato (ver orcEnviar, logo abaixo). */
     function mspRenderResultado(){
       var segLabel = mspEstado.quem ? (MSP_SEGMENTO_TXT[mspEstado.quem.id] || 'o seu projeto') : 'o seu projeto';
 
       document.getElementById('mspContexto').textContent =
-        'Baseado no que você nos contou sobre ' + segLabel + ', é isso que vai pro WhatsApp:';
+        'Baseado no que você nos contou sobre ' + segLabel + ', é isso que você está me enviando:';
 
       var recap = document.getElementById('mspRecap');
       recap.innerHTML = '';
@@ -715,19 +717,58 @@
         recap.appendChild(pill);
       });
 
-      var whats = document.getElementById('mspWhats');
-      whats.onclick = function(){
-        var linhas = [
-          'Oi, Lorena! Montei meu projeto no site e quero consultar os valores.',
-          '',
-          '*Quem sou:* ' + (mspEstado.quem ? mspEstado.quem.label : '-'),
-          '*Preciso de:* ' + mspEstado.servicos.map(function(s){ return s.label; }).join(', '),
-          '*Frequência:* ' + (mspEstado.frequencia ? mspEstado.frequencia.label : '-'),
-          '',
-          'Quero entender os valores e fechar os detalhes.'
-        ];
-        window.open('https://wa.me/5544999707173?text=' + encodeURIComponent(linhas.join('\n')), '_blank', 'noopener');
-      };
+      document.getElementById('orcQuem').value = mspEstado.quem ? mspEstado.quem.label : '-';
+      document.getElementById('orcServicos').value = mspEstado.servicos.map(function(s){ return s.label; }).join(', ') || '-';
+      document.getElementById('orcFrequencia').value = mspEstado.frequencia ? mspEstado.frequencia.label : '-';
+    }
+
+    /* Envio pro Formspree (conta dela: https://formspree.io/f/xoedonoj).
+       Fetch direto em JSON, sem a biblioteca @formspree/ajax — o site
+       não usa nenhuma lib de terceiro em nenhum outro lugar, não ia
+       fazer sentido só aqui. Formspree aceita POST comum com
+       Accept:application/json e responde em JSON do mesmo jeito. */
+    var ORCAMENTO_FORM_ENDPOINT = 'https://formspree.io/f/xoedonoj';
+    var orcForm = document.getElementById('orcamentoForm');
+    if (orcForm) {
+      var orcSubmitBtn = document.getElementById('orcSubmit');
+      var orcSuccessEl = document.getElementById('orcSuccess');
+      var orcErrorEl = document.getElementById('orcError');
+      var orcErr4 = document.getElementById('mspErr4');
+
+      orcForm.addEventListener('submit', function(e){
+        e.preventDefault();
+        orcErr4.textContent = '';
+        orcErrorEl.hidden = true;
+
+        var nome = document.getElementById('orcNome').value.trim();
+        var contato = document.getElementById('orcContato').value.trim();
+        if (!nome || !contato) {
+          orcErr4.textContent = 'Preenche seu nome e um jeito de te responder.';
+          return;
+        }
+
+        orcSubmitBtn.disabled = true;
+        var textoOriginal = orcSubmitBtn.innerHTML;
+        orcSubmitBtn.textContent = 'Enviando...';
+
+        fetch(ORCAMENTO_FORM_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: new FormData(orcForm)
+        }).then(function(resp){
+          if (resp.ok) {
+            orcForm.hidden = true;
+            orcSuccessEl.hidden = false;
+            if (mspLive) mspLive.textContent = 'Pedido enviado com sucesso.';
+          } else {
+            throw new Error('Formspree respondeu ' + resp.status);
+          }
+        }).catch(function(){
+          orcSubmitBtn.disabled = false;
+          orcSubmitBtn.innerHTML = textoOriginal;
+          orcErrorEl.hidden = false;
+        });
+      });
     }
 
     mspIrPara(1, false);
