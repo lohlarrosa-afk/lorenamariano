@@ -28,7 +28,13 @@
      Fraunces não é mais carregada em nenhuma página. Furuko continua
      separada, só no nome da hero e na assinatura "Lorena/Mariano" (ver
      comentário dela mais abaixo) — não é afetada por nenhuma dessas
-     duas trocas. */
+     duas trocas.
+
+     TESTE de paleta em 01/12/2026 (ela pediu "quero fazer um teste" —
+     #430107 bordô + #FFEFEF rosa quase branco + #FECD00 amarelo-ouro no
+     lugar do preto + vermelho-laranja). Ela não gostou, pediu pra voltar
+     pro preto + vermelho-laranja de 30/11 "até definir outra cor" —
+     então os valores abaixo são de novo os de 30/11, não os do teste. */
   :root{
     color-scheme: dark;
     --bg:#050508;
@@ -95,14 +101,15 @@
     overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
   }
 
-  /* ============ GRÃO / VINHETA (estética grunge) ============
+  /* ============ GRÃO (estética grunge) ============
      Uma camada fixa, por cima de tudo, que não recebe clique nem é lida
      por leitor de tela. Dá o ar de filme/papel velho sem precisar de
-     imagem pesada: o grão é SVG (feTurbulence) ladrilhado, a vinheta é
-     um gradiente radial escurecendo os cantos. Opacidade baixa de propósito
-     — é textura de fundo, não pode brigar com o texto por cima.
-     Estática (sem animação), então não precisa de exceção no bloco de
-     movimento reduzido lá embaixo. */
+     imagem pesada: SVG (feTurbulence) ladrilhado, opacidade baixa de
+     propósito — é textura de fundo, não pode brigar com o texto por
+     cima. Estática (sem animação), então não precisa de exceção no
+     bloco de movimento reduzido lá embaixo. Tinha uma vinheta junto
+     (gradiente radial escurecendo os cantos) — saiu em 01/12/2026, ver
+     comentário logo abaixo. */
   .grain-overlay{
     position:fixed;inset:0;z-index:2147483647;pointer-events:none;
   }
@@ -111,10 +118,11 @@
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     background-size:180px 180px;opacity:.05;mix-blend-mode:overlay;
   }
-  .grain-overlay::after{
-    content:"";position:absolute;inset:0;
-    background:radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%);
-  }
+  /* A vinheta (gradiente radial escurecendo os cantos) saiu em 01/12/2026
+     — pedido dela, lia como "uma sombra que acompanha o site todo" (o
+     elemento é position:fixed, então realmente seguia a tela inteira em
+     qualquer seção/scroll). Fica só o grão (acima), que é textura, não
+     sombra. */
 
   /* Filtro vintage para fotografia: leve perda de saturação e cor mais
      contrastada, textura fílmica em vez de foto digital limpa. Sutil de
