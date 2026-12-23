@@ -1,87 +1,66 @@
   /* ============ TOKENS ============
-     Reconstrução em 29/10/2026: identidade nova inspirada em
-     barbarafroes.com, a pedido dela — paleta, fonte, layout e animação
-     seguindo essa referência (ver memória do projeto). Saiu o preto/cinza
-     neutro + Bootzy grunge; entrou um preto mais frio com texto creme e
-     título em serifa fina editorial (Fraunces, via Google Fonts — a
-     fonte da referência, "PP Editorial Old", é paga, então troquei por
-     uma gratuita de espírito parecido).
-     Cor de destaque trocada em 30/11/2026, a pedido dela: "cor de
-     contraste" #f83700 (vermelho-laranja vibrante) no lugar do amarelo
-     #f6d512 — o amarelo não existe mais em lugar nenhum do site. O
-     fundo escuro CONTINUA o mesmo preto frio de antes (ela foi
-     explícita: só o destaque muda, não o fundo — primeira tentativa
-     trocou o --bg pra um marrom derivado da "cor complementar" #47130e
-     que ela também mandou, e ela pediu pra desfazer isso).
-     --light-bg/--light-ink: seções claras alternadas (igual à
-     referência) — não mudaram. --accent-on-light usa a tal "cor
-     complementar" (#47130e, marrom-avermelhado escuro): o #f83700 puro
-     como TEXTO sobre o fundo claro passa perto do mínimo de contraste
-     (AA), e esse marrom dá leitura confortável mantendo a família de
-     cor; --accent continua o tom vibrante em botão preenchido e sobre o
-     fundo escuro, onde o contraste não é problema.
-     Fontes trocadas em 30/11/2026: primeiro o texto/interface (saiu
-     Archivo/Inter, entrou Instrument Sans em --font-sans), depois os
-     títulos grandes também (saiu a serifa Fraunces, --font-display
-     agora é a mesma Instrument Sans) — ela achou os títulos serifados
-     grandes demais/destoando depois de ver o resto do site já em sans.
-     Fraunces não é mais carregada em nenhuma página. Furuko continua
-     separada, só no nome da hero e na assinatura "Lorena/Mariano" (ver
-     comentário dela mais abaixo) — não é afetada por nenhuma dessas
-     duas trocas.
-
-     TESTE de paleta em 01/12/2026 (ela pediu "quero fazer um teste" —
-     #430107 bordô + #FFEFEF rosa quase branco + #FECD00 amarelo-ouro no
-     lugar do preto + vermelho-laranja). Ela não gostou, pediu pra voltar
-     pro preto + vermelho-laranja de 30/11 "até definir outra cor" —
-     então os valores abaixo são de novo os de 30/11, não os do teste. */
+     Reconstrução completa em 07/12/2026: identidade clonada de
+     larablazquez.com, a pedido dela ("as cores, as fontes, os efeitos,
+     quero que você faça tudo igual" / "pode deixar as mesmas cores do
+     site dela, mesma fonte e tudo"). Isso SUBSTITUI toda a identidade
+     anterior (preto + vermelho-laranja + Instrument Sans + Furuko) por
+     um sistema claro e monocromático — sem cor de destaque vibrante
+     nenhuma, só preto/branco/cinza, igual à referência.
+     Fontes: Inter Tight (peso 800 nos títulos grandes, pesos normais no
+     corpo — é a MESMA fonte pros dois, só muda o peso, como no site
+     dela), Roboto Mono (rótulos pequenos, nav, legendas, tudo em
+     caixa-alta/letter-spacing largo) e Instrument Serif itálica (só
+     pra destacar uma palavra dentro de uma frase, nunca um bloco
+     inteiro — ver ".accent-word"). Furuko saiu de vez (nome da hero e
+     assinatura agora usam Inter Tight 800, igual ao "larablazquez" dela)
+     — isso também resolve de vez a pendência da licença pessoal da
+     Furuko, que não é mais usada em lugar nenhum.
+     --dark-bg/--dark-ink: a ÚNICA seção escura do site agora é "Eu vivo
+     o esporte" (equivalente à seção "historia" dela, com foto
+     desfocada atrás de uma frase em destaque) — o resto do site inteiro
+     é claro. --light-* e --band-* viraram sinônimos de --bg/--ink (não
+     tem mais seção "clara alternada" porque a base já é clara) —
+     mantive os tokens em vez de caçar cada seletor que os usa, pra não
+     arriscar quebrar nada numa reconstrução já grande o suficiente. */
   :root{
-    color-scheme: dark;
-    --bg:#050508;
-    --surface:#0D0D11;
-    --surface-2:#111115;
-    --ink:#D8D5CC;
-    --muted:#8C8A82;
-    --line:rgba(216,213,204,.14);
-    --accent:#F83700;
-    --accent-ink:#FFFFFF;
+    color-scheme: light;
+    --bg:#F5F4F0;
+    --surface:#FFFFFF;
+    --surface-2:#ECEBE7;
+    --ink:#111111;
+    --muted:#7A7873;
+    --line:rgba(17,17,17,.14);
+    --accent:#111111;
+    --accent-ink:#F5F4F0;
 
-    --light-bg:#EBE9E3;
-    --light-surface:#DFDCD4;
-    --light-ink:#0A0A0A;
-    --light-muted:#6B695F;
-    --light-line:rgba(10,10,10,.12);
-    --accent-on-light:#47130E;
+    --light-bg:#F5F4F0;
+    --light-surface:#FFFFFF;
+    --light-ink:#111111;
+    --light-muted:#7A7873;
+    --light-line:rgba(17,17,17,.12);
+    --accent-on-light:#111111;
 
-    --band-bg:#0D0D11;
-    --band-ink:#D8D5CC;
-    --band-muted:#8C8A82;
+    --band-bg:#ECEBE7;
+    --band-ink:#111111;
+    --band-muted:#7A7873;
 
-    --field-bg:#050508;
-    --field-line:rgba(216,213,204,.22);
-    --field-placeholder:#8C8A82;
+    --dark-bg:#111111;
+    --dark-ink:#F5F4F0;
+    --dark-muted:rgba(245,244,240,.62);
 
-    --header-bg:rgba(5,5,8,.88);
+    --field-bg:#FFFFFF;
+    --field-line:rgba(17,17,17,.2);
+    --field-placeholder:#9A9A95;
+
+    --header-bg:rgba(245,244,240,.88);
     --radius:18px;
     --radius-lg:24px;
     --maxw:1240px;
 
-    --font-display:'Instrument Sans',sans-serif;
-    --font-sans:'Instrument Sans',sans-serif;
-  }
-
-  /* Furuko: só no nome da hero (".hero-name") e na assinatura
-     "Lorena/Mariano" (".sc-sig-line"), a pedido dela em 29/10/2026 —
-     não é o --font-display geral, que desde 30/11/2026 é Instrument
-     Sans (era Fraunces). ATENÇÃO: o arquivo (fonts/Furuko.ttf) tem
-     licença SÓ PARA USO PESSOAL (ver README da Funtype Foundry) — ela
-     decidiu aplicar mesmo assim por enquanto e resolver a licença
-     comercial depois. Não esquecer isso se for perguntada sobre a fonte
-     do nome, ou se for reaproveitar esse arquivo em outro lugar. */
-  @font-face{
-    font-family:'Furuko';
-    src:url('fonts/Furuko.ttf') format('truetype');
-    font-weight:normal;font-style:normal;font-display:swap;
+    --font-display:'Inter Tight',sans-serif;
+    --font-sans:'Inter Tight',sans-serif;
+    --font-mono:'Roboto Mono',monospace;
+    --font-accent:'Instrument Serif',serif;
   }
 
   *{margin:0;padding:0;box-sizing:border-box}
@@ -92,6 +71,10 @@
     letter-spacing:-.014em;line-height:1.55;
     -webkit-font-smoothing:antialiased;overflow-x:clip;
   }
+  /* Palavra de destaque dentro de uma frase (itálica, serifada) — nunca
+     um título inteiro, só uma ou duas palavras, igual ao "historias"/
+     "conectan"/"venda" no site de referência. */
+  .accent-word{font-family:var(--font-accent);font-style:italic;font-weight:400}
   a{color:inherit;text-decoration:none}
   img{max-width:100%;display:block}
   ::selection{background:var(--accent);color:var(--accent-ink)}
@@ -142,7 +125,14 @@
     overflow-wrap:break-word;word-break:break-word;
   }
   .h2{font-size:clamp(40px,5.6vw,78px)}
-  .lead{color:var(--muted);font-size:16.5px;line-height:1.7;max-width:56ch}
+  /* Corpo de texto em Roboto Mono (pedido dela, 23/12/2026, com print da
+     referência): até aqui o mono era só pra rótulo pequeno; agora o texto
+     corrido também usa, igual ao bloco "sobre mí" dela — mantendo a caixa
+     normal (ela pediu só a fonte, não caixa-alta como no print). */
+  .lead{
+    font-family:var(--font-mono);letter-spacing:-.03em;
+    color:var(--muted);font-size:16.5px;line-height:1.7;max-width:56ch;
+  }
 
   /* Rótulo pequeno em caixa-alta, como na referência */
   .label{
@@ -169,8 +159,8 @@
   .btn:hover .ico{transform:translateX(3px)}
   .btn:active{transform:translateY(1px)}
   .btn-primary{background:var(--accent);color:var(--accent-ink)}
-  .btn-primary .ico{background:rgba(255,255,255,.2)}
-  .btn-primary:hover{box-shadow:0 10px 26px rgba(248,55,0,.4)}
+  .btn-primary .ico{background:rgba(245,244,240,.2)}
+  .btn-primary:hover{box-shadow:0 10px 26px rgba(17,17,17,.3)}
   .btn-ghost{border-color:var(--line);color:var(--ink);background:transparent}
   .btn-ghost .ico{background:var(--surface)}
   .btn-ghost:hover{border-color:var(--ink)}
@@ -187,95 +177,133 @@
     padding:11px 0;border-bottom-color:var(--line);
   }
   .nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
-  .logo img{height:30px;width:auto;transition:height .35s ease;filter:invert(1)}
-  header.scrolled .logo img{height:26px}
-  .nav-links{display:flex;gap:30px;align-items:center}
-  .nav-links a{
-    font-family:var(--font-sans);font-size:12.5px;font-weight:700;
-    letter-spacing:.11em;text-transform:uppercase;color:var(--muted);
-    transition:color .2s;white-space:nowrap;
-  }
-  .nav-links a:hover{color:var(--ink)}
-  .nav-links .nav-cta{
+  /* Selo quadrado arredondado escuro (pedido dela, com print do favicon da
+     referência: "apple-touch-icon.png" da larablazquez.com — lá esse selo
+     só existe no ícone/favicon, o logo do header é texto puro; aqui ela
+     quis o mesmo tratamento do selo só no cantinho do site mesmo). Só "lm",
+     sem ponto nem © (testados e descartados antes deste). */
+  .logo{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:36px;height:36px;border-radius:10px;flex-shrink:0;
     background:var(--accent);color:var(--accent-ink);
-    border-radius:100px;padding:11px 20px;
+    font-family:var(--font-display);font-size:16px;font-weight:800;
+    letter-spacing:-.04em;line-height:1;
   }
-  .nav-links .nav-cta:hover{color:var(--accent-ink);filter:brightness(.94)}
-  .burger{display:none;flex-direction:column;gap:5px;background:none;border:0;padding:6px;cursor:pointer}
-  .burger span{display:block;width:24px;height:2px;background:var(--ink);transition:transform .3s, opacity .3s}
-  .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-  .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
-  .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .nav-actions{display:flex;align-items:center;gap:10px}
+  /* Botões em pílula, iguais aos "MENÚ ●"/"CONTACTO →" do site de
+     referência — mesmo componente serve pro trigger do menu e pro CTA. */
+  .pill-btn{
+    display:inline-flex;align-items:center;gap:9px;
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:100px;padding:11px 20px;cursor:pointer;
+    font-family:var(--font-mono);font-size:12px;font-weight:500;
+    letter-spacing:.04em;text-transform:uppercase;color:var(--ink);
+    transition:border-color .2s ease, background .2s ease;
+  }
+  .pill-btn:hover{border-color:var(--ink)}
+  .pill-btn .pill-dot{width:6px;height:6px;border-radius:50%;background:var(--ink)}
+  .pill-btn .ico{width:13px;height:13px}
+  .pill-btn-dark{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .pill-btn-dark:hover{filter:brightness(1.15)}
 
-  /* ============ ABA LATERAL DE REDES ============ */
-  .rail{
-    position:fixed;left:22px;top:50%;transform:translateY(-50%);z-index:95;
-    display:flex;flex-direction:column;align-items:center;gap:16px;
+  /* ============ MENU (overlay de tela cheia) ============
+     Reconstruído em 07/12/2026 no modelo da referência: a lista de
+     links não fica mais solta no cabeçalho — vira um overlay de tela
+     cheia que abre/fecha com o mesmo JS que já existia pro menu mobile
+     (só deixou de ser exclusivo de tela estreita). */
+  .nav-links{
+    position:fixed;inset:0;z-index:150;background:var(--bg);
+    display:flex;flex-direction:column;
+    transform:translateY(-100%);transition:transform .5s cubic-bezier(.16,1,.3,1);
+    overflow-y:auto;
   }
-  .rail::after{content:"";width:1px;height:64px;background:var(--line)}
-  .rail a{
-    width:38px;height:38px;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-    color:var(--muted);border:1px solid var(--line);
-    transition:color .2s, border-color .2s, background .2s;
+  .nav-links.open{transform:none}
+  .nav-links-top{
+    display:flex;align-items:center;justify-content:space-between;
+    padding-top:18px;
   }
-  .rail a svg{width:16px;height:16px;fill:currentColor}
-  .rail a:hover{color:var(--accent-ink);background:var(--accent);border-color:var(--accent)}
-  @media(max-width:1180px){ .rail{display:none} }
+  .nav-links-body{
+    flex:1;display:flex;flex-direction:column;justify-content:center;
+    gap:clamp(32px,6vw,64px);padding:40px 0 60px;
+  }
+  .nav-links-list{display:flex;flex-direction:column;gap:4px}
+  .nav-links-list a{
+    font-family:var(--font-display);font-weight:800;text-transform:lowercase;
+    font-size:clamp(40px,8vw,88px);line-height:1.04;letter-spacing:-.02em;
+    color:var(--ink);transition:color .2s ease;
+  }
+  .nav-links-list a:hover{color:var(--muted)}
+  .nav-links-bottom{display:flex;gap:28px;flex-wrap:wrap}
+  .nav-links-bottom a{
+    font-family:var(--font-mono);font-size:12.5px;letter-spacing:.04em;
+    text-transform:uppercase;color:var(--muted);transition:color .2s ease;
+  }
+  .nav-links-bottom a:hover{color:var(--ink)}
 
   /* ============ HERO ============
-     Reconstruída em 29/10/2026 inspirada em barbarafroes.com: nome
-     gigante partido em duas linhas (fonte Furuko desde 29/10/2026 — ver
-     comentário específico dela mais abaixo, era Fraunces originalmente),
-     retrato dela sobreposto no meio, linhas finas verticais de grid por
-     trás de tudo. Nas telas estreitas (ver RESPONSIVO) isso vira empilhado e
-     estático — os cantos absolutos só fazem sentido com espaço sobrando
-     ao redor, que não existe no celular. */
+     Reconstruída em 07/12/2026 no modelo de larablazquez.com: foto cheia
+     de fundo (retrato dela, em P&B) com o nome em letras minúsculas
+     gigantes por cima, perto da base — Inter Tight peso 800, igual ao
+     "larablazquez" sobre a foto dela. Saiu o nome partido em duas linhas
+     com Furuko + retrato pequeno encaixado no meio (versão de 29/10). */
   .hero{
     position:relative;min-height:100vh;min-height:100svh;
-    display:flex;align-items:center;justify-content:center;
-    padding:130px 40px 60px;overflow:hidden;
+    display:flex;align-items:flex-end;overflow:hidden;
+    z-index:5;background:var(--light-bg);
   }
-  .hero-grid-lines{
-    position:absolute;inset:0;z-index:0;pointer-events:none;
-    background-image:linear-gradient(90deg, var(--line) 1px, transparent 1px);
-    background-size:calc(100% / 4) 100%;
-  }
-  .hero-kicker{
-    position:absolute;top:clamp(96px,15vh,150px);left:40px;z-index:2;
-    font-family:var(--font-sans);font-weight:600;font-size:12.5px;
-    letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
-  }
-  .hero-name-stack{position:relative;z-index:1;width:100%}
-  .hero-name{
-    font-family:'Furuko','Instrument Sans',sans-serif;font-weight:normal;font-style:normal;
-    font-size:clamp(48px,10vw,155px);line-height:.95;letter-spacing:.01em;
+  /* Buffer vertical de 60px: a camada de fundo desliza (parallax) sem
+     "abrir vão" nas bordas durante o scroll da hero. */
+  .hero-photo-bg{position:absolute;left:0;right:0;top:-60px;bottom:-60px;z-index:0}
+  .hero-photo-bg img{width:100%;height:100%;object-fit:cover;object-position:center 15%}
+  .hero-tag{
+    position:absolute;left:40px;bottom:40px;z-index:2;
+    font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;
     text-transform:uppercase;color:var(--ink);
   }
-  .hero-name-l{display:block;text-align:left}
-  .hero-name-r{display:block;text-align:right}
-  .hero-photo{
-    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-    width:clamp(170px,18vw,300px);aspect-ratio:3/4;z-index:2;
-    box-shadow:0 30px 80px rgba(0,0,0,.65);
+  .hero-name{
+    position:relative;z-index:1;width:100%;text-align:center;
+    font-family:var(--font-display);font-weight:800;text-transform:lowercase;
+    letter-spacing:-.045em;line-height:.86;color:var(--ink);
+    font-size:clamp(52px,12vw,190px);
+    padding:0 40px 50px;
   }
-  .hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
-  .hero-quote{
-    position:absolute;right:40px;bottom:clamp(92px,17vh,170px);z-index:2;
-    max-width:280px;text-align:right;font-family:var(--font-sans);
-    font-size:15px;line-height:1.5;color:var(--muted);
+
+  /* ============ MANIFESTO ============
+     Única seção escura do site (referência: bloco ".mf" da larablazquez.com,
+     mesma frase grande + 1-2 palavras em Instrument Serif itálico no meio
+     do texto bold). ".accent-word" é a classe compartilhada pro itálico. */
+  .manifesto{
+    position:relative;overflow:hidden;
+    background:var(--dark-bg);color:var(--dark-ink);
+    padding:clamp(90px,14vw,160px) 0;text-align:center;
   }
-  .hero-work-link{
-    position:absolute;left:40px;bottom:clamp(56px,10vh,100px);z-index:2;
-    display:inline-flex;align-items:center;gap:10px;
-    font-family:var(--font-sans);font-weight:700;font-size:13px;
-    letter-spacing:.14em;text-transform:uppercase;color:var(--ink);
-    padding-bottom:8px;border-bottom:1px solid var(--ink);
-    transition:color .25s ease, border-color .25s ease;
+  /* Vídeos de fundo: bem desfocados (blur) + overlay escuro por cima, só
+     pra dar vida/movimento sutil sem brigar com o texto. transform:scale
+     evita a borda transparente que o blur deixaria nas margens do vídeo.
+     Um de cada vez visível (.is-active) — a troca é feita pelo JS. */
+  .mf-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
+  .mf-bg::after{
+    content:"";position:absolute;inset:0;
+    background:rgba(17,17,17,.74);
   }
-  .hero-work-link .ico{width:14px;height:14px;transition:transform .25s ease}
-  .hero-work-link:hover{color:var(--accent);border-color:var(--accent)}
-  .hero-work-link:hover .ico{transform:translateX(4px)}
+  .mf-bg-video{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    transform:scale(1.15);filter:blur(32px);
+    opacity:0;transition:opacity 1.1s ease;
+  }
+  .mf-bg-video.is-active{opacity:1}
+  .manifesto .wrap{position:relative;z-index:1}
+  .mf-text{
+    font-family:var(--font-display);font-weight:600;color:var(--dark-ink);
+    font-size:clamp(28px,4.4vw,52px);line-height:1.15;letter-spacing:-.01em;
+    max-width:900px;margin:0 auto;
+  }
+  .mf-text .accent-word{color:var(--dark-ink)}
+  .mf-sig{
+    display:block;margin-top:clamp(28px,4vw,48px);
+    font-family:var(--font-mono);font-size:13px;letter-spacing:.04em;
+    color:var(--dark-muted);
+  }
 
   /* ============ NÚMEROS ============
      +500/+5 confirmados pela Lorena em 14/09/2026. Grid de 2 colunas — se
@@ -318,13 +346,7 @@
   .svc-eyebrow,.svc-subeyebrow{
     font-family:var(--font-sans);font-size:13px;color:var(--light-muted);
   }
-  .svc-headline{
-    font-family:var(--font-sans);font-weight:700;color:var(--light-ink);
-    font-size:clamp(28px,3.6vw,46px);line-height:1.15;letter-spacing:-.01em;
-    margin-bottom:40px;
-  }
-  .svc-headline .dim{color:var(--light-muted)}
-  .svc-list{border-top:1px solid var(--light-line)}
+  .svc-list{border-top:1px solid var(--light-line);margin-top:40px}
   .svc-row{border-bottom:1px solid var(--light-line)}
   .svc-row-grid{
     display:grid;grid-template-columns:60px 1fr;row-gap:18px;
@@ -340,7 +362,29 @@
     font-size:clamp(22px,2.6vw,30px);letter-spacing:-.01em;
   }
   .svc-row-desc{grid-column:1 / -1;grid-row:3}
-  .svc-row-desc p{color:var(--light-muted);font-size:15px;line-height:1.65;max-width:42ch;margin-bottom:14px}
+  /* Trocado em 23/12/2026 (pedido dela): a frase corrida virou uma lista
+     de tags curtas ("o que eu entrego"), mais fácil de escanear. O item
+     "Loja virtual" tem um selo extra (.svc-tag-partner/.svc-tag-badge)
+     com a logo da Nuvemshop — ela é especialista na plataforma. Logo em
+     img/servicos/ (nuvemshop.png = original, nuvemshop-icone.png = só o
+     símbolo, recortado do arquivo que ela mandou, pra caber pequeno
+     dentro da tag sem esmagar o nome embaixo). */
+  .svc-tags{
+    display:flex;flex-wrap:wrap;gap:9px 10px;list-style:none;margin-bottom:16px;
+  }
+  .svc-tags li{
+    display:inline-flex;align-items:center;gap:7px;
+    font-family:var(--font-mono);letter-spacing:-.02em;font-size:12.5px;
+    color:var(--light-ink);background:var(--light-surface);
+    border:1px solid var(--light-line);border-radius:100px;
+    padding:7px 14px;white-space:nowrap;
+  }
+  .svc-tag-badge{
+    display:inline-flex;align-items:center;gap:5px;
+    color:var(--light-muted);font-size:10.5px;letter-spacing:0;
+    padding-left:7px;border-left:1px solid var(--light-line);
+  }
+  .svc-tag-badge img{height:13px;width:auto;display:block}
   .svc-row-link{
     display:inline-flex;align-items:center;gap:6px;
     font-family:var(--font-sans);font-weight:600;font-size:14px;
@@ -395,16 +439,14 @@
     line-height:.86;
   }
   .sc-sig-line{
-    display:block;font-family:'Furuko','Instrument Sans',sans-serif;font-weight:normal;
-    text-transform:uppercase;letter-spacing:.01em;color:var(--accent);
-    font-size:clamp(85px,16vw,190px);
+    display:block;font-family:var(--font-display);font-weight:800;
+    text-transform:lowercase;letter-spacing:-.03em;color:var(--ink);
+    font-size:clamp(70px,14vw,170px);
   }
-  /* A Furuko é bem mais condensada que a Fraunces (usada aqui antes) —
-     com o mesmo tamanho de foto de antes, "Lorena"/"Mariano" ficavam
-     inteiros escondidos atrás do círculo. Aumentei o piso da fonte e
-     diminuí o da foto (medido de verdade via getBoundingClientRect em
-     430px de viewport, não só no olho) até sobrar nome visível dos dois
-     lados de novo, em qualquer largura de tela. */
+  /* Furuko saiu em 07/12/2026 (clone larablazquez.com) — agora usa a mesma
+     Inter Tight 800 lowercase da hero. Ela é menos condensada que a Furuko,
+     então o nome ocupa mais largura; conferir no preview se ainda sobra
+     "Lorena"/"Mariano" visível nas laterais do círculo em telas estreitas. */
   .sc-sig-photo{
     position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
     display:block;width:clamp(40px,10vw,125px);aspect-ratio:3/5;
@@ -415,7 +457,10 @@
 
   .sc-texto{max-width:640px;margin:0 auto;text-align:center}
   .sc-h{font-size:clamp(28px,3.4vw,42px);margin-bottom:16px}
-  .sc-texto p{color:var(--muted);font-size:17px;line-height:1.7;max-width:52ch;margin:0 auto 18px}
+  .sc-texto p{
+    font-family:var(--font-mono);letter-spacing:-.03em;
+    color:var(--muted);font-size:17px;line-height:1.7;max-width:52ch;margin:0 auto 18px;
+  }
   .sc-link{
     font-family:var(--font-sans);font-weight:700;font-size:12.5px;
     letter-spacing:.09em;text-transform:uppercase;color:var(--ink);
@@ -439,6 +484,19 @@
      investimento"), não como carrinho de compras.
      Serviços e valores ficam em js/projeto-config.js — ver comentário
      lá para trocar preços sem mexer neste arquivo. */
+  /* Cabeçalho de seção: uma palavra só, gigante — estética da seção
+     "Hablemos" da referência (título enorme em vez de rótulo+frase).
+     Usada em Orçamento e Serviços (compartilhada, não duplicar por seção).
+     .svc-head tem max-width:62ch (bom pra frase, péssimo pra palavra
+     gigante — quebrava "ORÇAM/ENTO" no meio); aqui o cabeçalho é liberado
+     dessa largura sem mexer no .svc-head compartilhado com outras seções. */
+  #orcamento .svc-head{max-width:none}
+  .giant-head{
+    font-family:var(--font-display);font-weight:800;
+    text-transform:uppercase;letter-spacing:-.05em;line-height:.88;
+    font-size:clamp(40px,11vw,150px);color:var(--ink);
+    margin-bottom:.12em; /* respiro pro cedilha do "Ç" não encostar no lead */
+  }
   .msp-card{
     background:var(--surface);border-radius:var(--radius-lg);
     padding:clamp(28px,4.6vw,56px);
@@ -476,7 +534,17 @@
 
   .msp-options{
     display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
-    gap:12px;margin:28px 0 6px;
+    gap:12px;
+  }
+  /* Serviços (etapa 2) agrupados por categoria — rótulo só organizativo,
+     não é opção clicável (quem marca é o .msp-opt de dentro). */
+  .msp-opt-groups{margin:28px 0 6px}
+  .msp-opt-group{margin-bottom:22px}
+  .msp-opt-group:last-child{margin-bottom:0}
+  .msp-opt-group-label{
+    display:block;font-family:var(--font-mono);font-size:11.5px;font-weight:500;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+    margin-bottom:10px;
   }
   .msp-opt{
     display:flex;align-items:center;justify-content:space-between;gap:14px;
@@ -514,9 +582,9 @@
      do wizard achando que o número da tela é fechado — o aviso de que
      prazo/quantidade/formato se ajustam na conversa precisa ser visto,
      não só lido de raspão em cinza. Mesmo vermelho usado nos erros do
-     formulário (#FF9E9E), mas em negrito, pra não parecer os dois a
+     formulário (#C0291F), mas em negrito, pra não parecer os dois a
      mesma coisa — aqui é aviso importante, não campo com erro. */
-  .msp-disclaimer{color:#FF9E9E;font-weight:600;font-size:14px;line-height:1.6;max-width:62ch}
+  .msp-disclaimer{color:#C0291F;font-weight:600;font-size:14px;line-height:1.6;max-width:62ch}
 
   /* Campos de nome/contato da etapa final (desde 30/11/2026) — mesma
      linguagem visual dos campos do site (tokens --field-*), nada
@@ -540,7 +608,7 @@
     border:1px solid var(--field-line);border-radius:var(--radius);
     padding:18px 20px;font-size:14.5px;line-height:1.6;color:var(--ink);
   }
-  .msp-feedback-error{border-color:#FF9E9E;color:#FF9E9E}
+  .msp-feedback-error{border-color:#C0291F;color:#C0291F}
   .msp-feedback-error a{color:inherit;text-decoration:underline}
 
   /* ============ MARCAS ATENDIDAS ============ */
@@ -581,7 +649,7 @@
   }
 
   /* Erro de campo — usado pelo wizard "Monte seu projeto" (etapas 1-3). */
-  .field-error{font-size:12.5px;color:#FF9E9E}
+  .field-error{font-size:12.5px;color:#C0291F}
 
   /* ============ FOOTER ============
      Reduzido pra três colunas em 30/11/2026 (marca, navegação, contato)
@@ -631,44 +699,13 @@
   /* ============ RESPONSIVO ============ */
   @media(max-width:960px){
     .foot-grid{grid-template-columns:1fr 1fr;gap:40px 32px}
-    /* Abaixo de 961px os cantos absolutos da hero não cabem mais —
-       empilha tudo centralizado, na ordem: nome, foto, texto, link. */
-    .hero{
-      padding:130px 24px 60px;flex-direction:column;
-      align-items:center;justify-content:center;gap:28px;
-    }
-    .hero-kicker{position:static;text-align:center}
-    /* No desktop a foto fica absoluta, centralizada por cima do vão entre
-       as duas linhas do nome. No celular isso não cabe — "Lorena", foto
-       e "Mariano" viram 3 blocos empilhados em sequência normal, a foto
-       com position:static no meio do fluxo. */
-    .hero-name-stack{
-      order:2;display:flex;flex-direction:column;align-items:center;
-      gap:18px;padding:0;
-    }
-    .hero-name{display:contents;font-size:clamp(76px,20vw,120px)}
-    .hero-name-l,.hero-name-r{text-align:center;order:1}
-    .hero-name-r{order:3}
-    .hero-photo{
-      position:static;transform:none;order:2;
-      width:clamp(170px,52vw,260px);
-    }
-    .hero-quote{
-      position:static;order:3;max-width:40ch;text-align:center;
-      margin:0 auto;
-    }
-    .hero-work-link{position:static;order:4}
+    /* Hero full-bleed (clone larablazquez.com, 07/12/2026): só ajusta o
+       respiro nas bordas, o layout em si (foto de fundo + nome embaixo)
+       já funciona em qualquer largura via clamp(). */
+    .hero-tag{left:24px;bottom:24px}
+    .hero-name{padding:0 24px 36px}
     .case-grid{grid-template-columns:1fr 1fr}
     .msp-options{grid-template-columns:repeat(2,1fr)}
-    .nav-links{
-      position:fixed;top:0;right:0;height:100dvh;width:78%;max-width:320px;
-      background:var(--bg);border-left:1px solid var(--line);
-      flex-direction:column;justify-content:center;gap:26px;
-      transform:translateX(100%);transition:transform .35s ease;z-index:90;
-    }
-    .nav-links.open{transform:none}
-    .nav-links a{font-size:16px}
-    .burger{display:flex;z-index:96}
   }
   @media(max-width:700px){
     .foot-grid{grid-template-columns:1fr;gap:36px}
@@ -707,7 +744,10 @@
 .ps-art{border-radius:var(--radius-lg);overflow:hidden;background:var(--surface);line-height:0}
 .ps-art img{width:100%;height:auto}
 .ps-texto h1{margin-bottom:26px}
-.ps-texto p{color:var(--muted);font-size:16.5px;line-height:1.75;margin-bottom:18px;max-width:62ch}
+.ps-texto p{
+  font-family:var(--font-mono);letter-spacing:-.03em;
+  color:var(--muted);font-size:16.5px;line-height:1.75;margin-bottom:18px;max-width:62ch;
+}
 .ps-texto .ps-lead{color:var(--ink);font-size:19px;line-height:1.65}
 .ps-texto .ps-turn{
   font-family:var(--font-sans);font-weight:700;font-size:19px;

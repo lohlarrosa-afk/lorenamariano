@@ -19,16 +19,43 @@ window.PROJETO_CONFIG = {
     { id: 'outro',  label: 'Outro' }
   ],
 
-  /* ETAPA 2 — O que você precisa? (seleção múltipla) */
+  /* ETAPA 2 — O que você precisa? (seleção múltipla)
+     Reagrupado em 23/12/2026 (pedido dela: "resumir", igual as 3
+     categorias de Serviços) — mesmos itens de sempre, só organizados
+     em 3 grupos (Design esportivo / Conteúdo & cobertura / Criação de
+     sites) com um rótulo por grupo. O rótulo do grupo é só organizativo,
+     não é clicável — quem marca é sempre o item de dentro, igual antes.
+     "Outro" fica à parte, sem grupo (grupo:null = sem rótulo em cima). */
   servicos: [
-    { id: 'comunicacao-redes-sociais', label: 'Comunicação para Redes Sociais' },
-    { id: 'kit-rodada',                label: 'Kit Rodada' },
-    { id: 'cobertura-partidas',        label: 'Cobertura de Partidas' },
-    { id: 'reels-melhores-momentos',   label: 'Reels e Melhores Momentos' },
-    { id: 'criacao-redesign-escudo',   label: 'Criação e Redesign de Escudo' },
-    { id: 'comunicacao-campeonatos',   label: 'Comunicação de Campeonatos' },
-    { id: 'kit-patrocinadores',        label: 'Kit Comercial para Patrocinadores' },
-    { id: 'outro-servico',             label: 'Outro' }
+    {
+      grupo: 'Design esportivo',
+      itens: [
+        { id: 'design-instagram',          label: 'Design para Instagram' },
+        { id: 'criacao-escudo',            label: 'Criação de Escudo' },
+        { id: 'design-patrocinadores',     label: 'Design para Patrocinadores' }
+      ]
+    },
+    {
+      grupo: 'Conteúdo & cobertura',
+      itens: [
+        { id: 'cobertura-partidas',        label: 'Cobertura de Partidas' },
+        { id: 'reels-melhores-momentos',   label: 'Reels e Melhores Momentos' }
+      ]
+    },
+    {
+      grupo: 'Criação de sites',
+      itens: [
+        { id: 'loja-virtual',              label: 'Loja Virtual' },
+        { id: 'landing-page',              label: 'Landing Page' },
+        { id: 'blog',                      label: 'Blog' }
+      ]
+    },
+    {
+      grupo: null,
+      itens: [
+        { id: 'outro-servico',             label: 'Outro' }
+      ]
+    }
   ],
 
   /* ETAPA 3 — Como é sua demanda? */
