@@ -256,7 +256,7 @@
   .hero-stage{position:relative;height:180vh;height:180svh}
   .hero{
     position:sticky;top:0;min-height:100vh;min-height:100svh;
-    display:flex;align-items:flex-end;overflow:hidden;
+    display:flex;align-items:center;overflow:hidden;
     background:var(--light-bg);
   }
   .hero-photo-bg{position:absolute;inset:0;z-index:0}
