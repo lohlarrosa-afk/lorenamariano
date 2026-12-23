@@ -610,8 +610,13 @@
       var scrolled = -heroStage.getBoundingClientRect().top;
       var p = total > 0 ? Math.min(1, Math.max(0, scrolled / total)) : 0;
       heroName.style.transform = 'scale(' + (1 + p * 1.6).toFixed(3) + ')';
-      heroName.style.opacity = String(Math.max(0, 1 - p * 1.4));
-      if (heroTag) heroTag.style.opacity = String(Math.max(0, 1 - p * 2.2));
+      /* Opacidade some exatamente em p=1 (de propósito — é o ponto em que
+         ".hero-stage" acaba e o sticky solta a hero): assim o nome já tá
+         invisível no exato frame em que o Manifesto aparece embaixo, sem
+         sobra de scroll "morto" com a hero ainda presa e sem texto (era
+         o que ela reportou em 23/12/2026). */
+      heroName.style.opacity = String(Math.max(0, 1 - p));
+      if (heroTag) heroTag.style.opacity = String(Math.max(0, 1 - p * 1.6));
       if (heroPhotoBg) heroPhotoBg.style.transform = 'scale(' + (1 + p * 0.18).toFixed(3) + ')';
     };
     var heroOnScroll = function(){

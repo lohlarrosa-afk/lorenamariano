@@ -284,9 +284,15 @@
      Única seção escura do site (referência: bloco ".mf" da larablazquez.com,
      mesma frase grande + 1-2 palavras em Instrument Serif itálico no meio
      do texto bold). ".accent-word" é a classe compartilhada pro itálico. */
+  /* Tela inteira (pedido dela, 23/12/2026): o manifesto ocupa 1 tela cheia
+     e centraliza o texto nela, pra pessoa rolar da hero direto pra cá e
+     já emendar com o Orçamento na sequência — sem sobra de espaço em
+     branco entre as seções. */
   .manifesto{
     position:relative;overflow:hidden;
     background:var(--dark-bg);color:var(--dark-ink);
+    min-height:100vh;min-height:100svh;
+    display:flex;align-items:center;
     padding:clamp(90px,14vw,160px) 0;text-align:center;
   }
   /* Vídeos de fundo: bem desfocados (blur) + overlay escuro por cima, só
@@ -304,7 +310,7 @@
     opacity:0;transition:opacity 1.1s ease;
   }
   .mf-bg-video.is-active{opacity:1}
-  .manifesto .wrap{position:relative;z-index:1}
+  .manifesto .wrap{position:relative;z-index:1;width:100%}
   .mf-text{
     font-family:var(--font-display);font-weight:600;color:var(--dark-ink);
     font-size:clamp(28px,4.4vw,52px);line-height:1.15;letter-spacing:-.01em;
