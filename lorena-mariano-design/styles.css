@@ -254,9 +254,10 @@
      CSS brigando com a atualização por frame do GSAP é o mesmo bug de
      "travado" que já apareceu antes nesse efeito. */
   .hero{
-    position:relative;min-height:100vh;min-height:100svh;
+    position:relative;z-index:2;min-height:100vh;min-height:100svh;
     display:flex;align-items:center;overflow:hidden;
     background:var(--light-bg);
+    will-change:opacity;
   }
   .hero-photo-bg{position:absolute;inset:0;z-index:0;will-change:transform,opacity}
   .hero-photo-bg img{width:100%;height:100%;object-fit:cover;object-position:center 15%}
@@ -282,16 +283,24 @@
   /* Tela inteira (pedido dela, 23/12/2026): o manifesto ocupa 1 tela cheia
      e centraliza o texto nela, pra pessoa rolar da hero direto pra cá e
      já emendar com o Orçamento na sequência — sem sobra de espaço em
-     branco entre as seções. É também a seção revelada pelo zoom da hero
-     (ver JS) — por isso tem will-change aqui também, sem transition (o
-     GSAP controla opacity/scale/translateY direto por scrub). */
+     branco entre as seções. */
   .manifesto{
     position:relative;overflow:hidden;
     background:var(--dark-bg);color:var(--dark-ink);
     min-height:100vh;min-height:100svh;
     display:flex;align-items:center;
     padding:clamp(90px,14vw,160px) 0;text-align:center;
-    will-change:transform,opacity;
+  }
+  /* Enquanto o pin da hero está ativo (ver JS "Hero → Manifesto"), o
+     Manifesto vira uma camada fixa cobrindo a tela inteira, exatamente
+     atrás da hero (z-index menor) — fica "pronto" (vídeo já tocando, ver
+     JS mais abaixo) esperando a hero se apagar por cima. Ao soltar o pin
+     a classe sai e ele volta a ser uma seção normal no fluxo, já
+     encaixado no lugar certo (ScrollTrigger reserva exatamente esse
+     espaço de scroll) — por isso não sobra nem falta nenhum pixel na
+     emenda das duas seções. */
+  .manifesto.is-pin-reveal{
+    position:fixed;inset:0;z-index:1;
   }
   /* Vídeos de fundo: desfocados (blur) + overlay escuro por cima, só pra
      dar vida/movimento sutil sem brigar com o texto. Blur reduzido de
@@ -310,7 +319,7 @@
     opacity:0;transition:opacity 1.1s ease;
   }
   .mf-bg-video.is-active{opacity:1}
-  .manifesto .wrap{position:relative;z-index:1;width:100%}
+  .manifesto .wrap{position:relative;z-index:1;width:100%;will-change:opacity,transform}
   .mf-text{
     font-family:var(--font-display);font-weight:600;color:var(--dark-ink);
     font-size:clamp(28px,4.4vw,52px);line-height:1.15;letter-spacing:-.01em;

@@ -140,7 +140,10 @@
        claro da hero nas bordas durante o zoom extremo — ver JS. -->
   <div class="hero-ink-fill" aria-hidden="true"></div>
   <span class="hero-tag">// Design esportivo • Direção de arte • Identidade visual</span>
-  <h1 class="hero-name">lorena mariano</h1>
+  <!-- O "m" vira o ponto de fuga do zoom (ver JS): é um traço sólido da
+       letra, sem vão/contorno vazado no meio como "o"/"a"/"e", então o
+       zoom converge numa área de tinta cheia. -->
+  <h1 class="hero-name">lorena <span class="hn-focus">m</span>ariano</h1>
 </section>
 
 <!-- ============ MANIFESTO ============
@@ -596,21 +599,51 @@
     }, { rootMargin: '-40px 0px 0px 0px' }).observe(sentinel);
   }
 
-  /* Hero → Manifesto: "Scroll-Driven Typography Zoom Transition" (briefing
-     técnico dela, 23/12/2026, terceira versão no mesmo dia — referência:
-     larablazquez.com). GSAP ScrollTrigger pina a hero por 125vh de scroll
-     e, com scrub (o progresso da animação segue o scroll 1:1, pra frente
-     e pra trás), faz o nome "lorena mariano" crescer em escala até virar
-     uma parede da cor --ink (#111111 — igual ao --dark-bg do Manifesto,
-     de propósito: é o que funde o zoom com a seção escura sem precisar de
-     nenhum "flash" ou tela preta artificial) enquanto o Manifesto entra
-     por baixo (translateY + fade + leve scale) nos 10% finais do scroll
-     pinado. Ao terminar, o pin solta e o scroll normal continua a partir
-     do Manifesto, já na posição certa.
-     Respeita "prefers-reduced-motion" (pedido explícito desse briefing —
-     reverte a escolha de "tocar sempre" que valia pro efeito antigo da
-     hero; o vídeo de fundo do Manifesto, mais abaixo, continua sem gate,
-     já que o briefing só fala dessa transição). */
+  /* Hero → Manifesto: "Zoom Through Typography" com "Seamless Section
+     Reveal" (briefing técnico dela, 23/12/2026, quarta versão no mesmo
+     dia — referência: larablazquez.com). A versão anterior (zoom +
+     Manifesto entrando por baixo via yPercent) tinha um defeito de
+     origem: o Manifesto mora no fluxo normal do documento, bem abaixo da
+     hero, e empurrar ele pra cima "por fora" com transform nunca bate
+     exatamente com o tanto de scroll que o pin consome — sobrava intervalo
+     vazio (tela preta parada) e uma friccioninha/faixa na emenda das
+     duas seções. A correção: enquanto o pin da hero está ativo, o
+     Manifesto vira ".is-pin-reveal" (position:fixed; inset:0 — ver CSS),
+     ou seja, ele já ocupa a tela inteira, exatamente atrás da hero,
+     parado, com o vídeo de fundo já tocando (isso nunca dependeu de
+     scroll, ver JS "Manifesto: fundo em vídeo" mais abaixo) — não precisa
+     mais calcular nenhum deslocamento. Revelar a próxima cena vira só
+     questão de apagar a hero (opacity) por cima; como a tinta do nome
+     (--ink) e o fundo do Manifesto (--dark-bg) são a mesma cor #111111,
+     esse apagar não troca nenhuma cor no meio do caminho — é invisível.
+     A classe entra/sai exatamente nos limites do pin (onEnter/onLeave do
+     ScrollTrigger), sincronizado com o próprio scroll, não com um timer.
+     scrub:true (sem suavização) de propósito: um scrub com atraso (o
+     ".8" de antes) fazia a animação ainda estar "terminando" quando o
+     pin já tinha soltado — exatamente a sensação de "precisar rolar mais"
+     que ela reportou.
+     Fases do scroll (pedidas no briefing, usando posições de 0 a 1 no
+     timeline = fração do scroll dentro do pin):
+       0–0.25   foto desce e some, nome começa a se aproximar devagar
+       0.25–0.65 zoom acelera (exponencial)
+       0.65–0.80 nome ultrapassa os limites da tela, preenchimento sólido
+                 (".hero-ink-fill") garante cobertura total do vão das
+                 letras (sem isso, o miolo do "o"/"a" deixa vazar o fundo
+                 claro no zoom extremo)
+       0.80–1.0  a hero inteira (já uma massa sólida --ink) se apaga por
+                 cima do Manifesto (já revelado atrás), enquanto o texto
+                 do Manifesto (".wrap") entra com opacity+scale — um só
+                 movimento contínuo, sem pausa, terminando exatamente
+                 quando o pin solta (sem sobra de scroll "morto" depois).
+     Ponto de fuga do zoom: o "m" de "mariano" (span ".hn-focus") — uma
+     área de traço sólido da letra, sem vão vazado no meio como "o"/"a",
+     pedido explícito do briefing ("área sólida da letra"). Calculado em
+     px a partir do próprio layout (não é um valor fixo chutado), por
+     isso recalcula depois que a fonte carrega e no resize.
+     Respeita "prefers-reduced-motion" (pedido do briefing anterior,
+     23/12/2026 — reverte o "toca sempre" que valia pro efeito antigo da
+     hero). O vídeo de fundo do Manifesto, mais abaixo, continua sem
+     gate. */
   var heroEl = document.querySelector('.hero');
   var manifestoEl = document.querySelector('.manifesto');
   if (heroEl && manifestoEl && !reduce && window.gsap && window.ScrollTrigger) {
@@ -619,19 +652,27 @@
     var heroPhotoBgEl = heroEl.querySelector('.hero-photo-bg');
     var heroTagEl = heroEl.querySelector('.hero-tag');
     var heroInkFillEl = heroEl.querySelector('.hero-ink-fill');
+    var heroFocusEl = heroNameEl.querySelector('.hn-focus');
+    var manifestoWrapEl = manifestoEl.querySelector('.wrap');
 
-    /* Ponto de fuga do zoom: centro da própria composição do nome — é o
-       "centro da composição" que o briefing pede, recalculado sempre que
-       o layout muda (fonte carregada, resize) porque é só o centro do
-       próprio elemento, não um valor fixo em px. */
-    gsap.set(heroNameEl, { transformOrigin: '50% 50%' });
+    var setFocusOrigin = function(){
+      if (!heroFocusEl) return;
+      var nameBox = heroNameEl.getBoundingClientRect();
+      var focusBox = heroFocusEl.getBoundingClientRect();
+      if (!nameBox.width || !nameBox.height) return;
+      var ox = ((focusBox.left + focusBox.width / 2) - nameBox.left) / nameBox.width * 100;
+      var oy = ((focusBox.top + focusBox.height / 2) - nameBox.top) / nameBox.height * 100;
+      gsap.set(heroNameEl, { transformOrigin: ox + '% ' + oy + '%' });
+    };
+    setFocusOrigin();
+    gsap.set(manifestoWrapEl, { opacity: 0, scale: 1.06 });
 
     var heroTl = gsap.timeline({
       scrollTrigger: {
         trigger: heroEl,
         start: 'top top',
         end: '+=125%',
-        scrub: 0.8,
+        scrub: true,
         pin: true,
         pinType: 'transform',
         anticipatePin: 1,
@@ -639,21 +680,53 @@
       }
     });
     heroTl
-      .to(heroTagEl, { opacity: 0, duration: 0.15, ease: 'none' }, 0)
-      .to(heroPhotoBgEl, { yPercent: 14, opacity: 0, duration: 0.7, ease: 'none' }, 0)
-      .to(heroNameEl, { scale: 1.2, duration: 0.3, ease: 'none' }, 0)
-      .to(heroNameEl, { scale: 12, duration: 0.4, ease: 'none' }, 0.3)
-      .to(heroNameEl, { scale: 100, duration: 0.2, ease: 'power1.in' }, 0.7)
-      .to(heroInkFillEl, { opacity: 1, duration: 0.35, ease: 'none' }, 0.5)
-      .fromTo(manifestoEl,
-        { yPercent: 100, opacity: 0, scale: 1.06 },
-        { yPercent: 0, opacity: 1, scale: 1, duration: 0.1, ease: 'none' },
-        0.9
+      .to(heroTagEl, { opacity: 0, duration: 0.2, ease: 'none' }, 0)
+      .to(heroPhotoBgEl, { yPercent: 10, opacity: 0, duration: 0.25, ease: 'none' }, 0)
+      .to(heroNameEl, { scale: 1.15, duration: 0.25, ease: 'power1.in' }, 0)
+      .to(heroNameEl, { scale: 16, duration: 0.4, ease: 'power2.in' }, 0.25)
+      .to(heroInkFillEl, { opacity: 1, duration: 0.25, ease: 'none' }, 0.55)
+      .to(heroNameEl, { scale: 100, duration: 0.15, ease: 'power1.in' }, 0.65)
+      .to(heroEl, {
+        opacity: 0, duration: 0.2, ease: 'power2.out',
+        onComplete: function(){ heroEl.style.pointerEvents = 'none'; },
+        onReverseComplete: function(){ heroEl.style.pointerEvents = ''; }
+      }, 0.8)
+      .fromTo(manifestoWrapEl,
+        { opacity: 0, scale: 1.06 },
+        { opacity: 1, scale: 1, duration: 0.2, ease: 'power2.out' },
+        0.8
       );
 
+    /* O pin acima solta assim que a animação termina (scroll = 125% da
+       altura da hero) — mas nesse instante a hero, já invisível
+       (opacity:0), ainda ocupa a própria altura normal no fluxo (ela só
+       parou de estar "grudada" na tela, não sumiu do documento). Sobra
+       então quase uma tela inteira de scroll até o Manifesto, que mora
+       logo depois dela no HTML, realmente aparecer — esse é o "intervalo
+       vazio"/"precisa rolar mais" que ela reportou. Correção: um segundo
+       gatilho, sem pin e sem scrub (só liga/desliga a classe), que
+       estende a sobreposição fixa do Manifesto por essa distância extra
+       (a própria altura da hero) além do fim do pin. Como a hero já está
+       invisível nesse trecho extra, o Manifesto (já revelado, fixo,
+       cobrindo a tela) é a única coisa visível o tempo todo — ao soltar,
+       no fim exato dessa distância extra, a posição normal dele no fluxo
+       já bate pixel a pixel com o que estava fixo, sem nenhuma troca
+       perceptível. */
+    ScrollTrigger.create({
+      trigger: heroEl,
+      start: 0,
+      end: function(){ return heroEl.offsetHeight * 2.25; },
+      invalidateOnRefresh: true,
+      onEnter: function(){ manifestoEl.classList.add('is-pin-reveal'); },
+      onEnterBack: function(){ manifestoEl.classList.add('is-pin-reveal'); },
+      onLeave: function(){ manifestoEl.classList.remove('is-pin-reveal'); },
+      onLeaveBack: function(){ manifestoEl.classList.remove('is-pin-reveal'); }
+    });
+
     if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(function(){ ScrollTrigger.refresh(); });
+      document.fonts.ready.then(function(){ setFocusOrigin(); ScrollTrigger.refresh(); });
     }
+    window.addEventListener('resize', setFocusOrigin);
   }
 
   /* Manifesto: fundo em vídeo (pedido dela, 23/12/2026) — os 4 clipes (ver
