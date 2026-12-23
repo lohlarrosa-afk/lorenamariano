@@ -580,7 +580,10 @@
   var heroName = document.querySelector('.hero-name');
   var heroPhotoBg = document.querySelector('.hero-photo-bg');
   var heroTag = document.querySelector('.hero-tag');
-  if (hero && heroName && !reduce) {
+  /* Sem gate de "prefers-reduced-motion" aqui — a pedido dela (23/12/2026):
+     o efeito deve tocar sempre, pra todo mundo, mesmo quem tem "reduzir
+     movimento" ligado no sistema. Escolha consciente dela, não esquecimento. */
+  if (hero && heroName) {
     var heroTicking = false;
     var heroFrame = function(){
       heroTicking = false;
@@ -611,11 +614,12 @@
   /* Manifesto: fundo em vídeo (pedido dela, 23/12/2026) — os 4 clipes (ver
      HTML) tocam um de cada vez, mudos, e quando um termina (evento
      "ended") a vez passa pro próximo, voltando ao primeiro depois do
-     último — looping infinito "passando". Sem efeito nenhum (nem carrega
-     os vídeos) se o visitante prefere menos movimento: fica só o fundo
-     escuro sólido de sempre. */
+     último — looping infinito "passando". Toca sempre, sem gate de
+     "prefers-reduced-motion" (mesma escolha consciente do efeito da hero,
+     pedido dela em 23/12/2026 depois de o efeito não aparecer no Chrome
+     dela com "reduzir movimento" ligado). */
   var mfBg = document.querySelector('.mf-bg');
-  if (mfBg && !reduce) {
+  if (mfBg) {
     var mfVideos = Array.prototype.slice.call(mfBg.querySelectorAll('.mf-bg-video'));
     var mfTocar = function(i){
       mfVideos.forEach(function(v, idx){ v.classList.toggle('is-active', idx === i); });
