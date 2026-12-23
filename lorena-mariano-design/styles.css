@@ -247,43 +247,33 @@
      "larablazquez" sobre a foto dela. Saiu o nome partido em duas linhas
      com Furuko + retrato pequeno encaixado no meio (versão de 29/10).
 
-     Refeita em 23/12/2026, segunda vez no mesmo dia: agora é um disparo
-     único (classe ".is-leaving", ver JS "Hero: disparo automático pro
-     manifesto") em vez de contínuo por scroll — por isso volta a ter
-     transition normal (não tem mais briga nenhuma com atualização por
-     frame, já que a troca de estado acontece uma vez só). */
+     Refeita em 23/12/2026, terceira vez no mesmo dia: GSAP ScrollTrigger
+     (ver JS "Hero → Manifesto: zoom through text") controla transform e
+     opacity de ".hero-name"/".hero-photo-bg"/".hero-tag" direto por
+     scrub — por isso nenhum dos três tem "transition" aqui: uma transição
+     CSS brigando com a atualização por frame do GSAP é o mesmo bug de
+     "travado" que já apareceu antes nesse efeito. */
   .hero{
     position:relative;min-height:100vh;min-height:100svh;
     display:flex;align-items:center;overflow:hidden;
     background:var(--light-bg);
   }
-  .hero-photo-bg{position:absolute;inset:0;z-index:0;transition:transform .9s cubic-bezier(.16,1,.3,1)}
+  .hero-photo-bg{position:absolute;inset:0;z-index:0;will-change:transform,opacity}
   .hero-photo-bg img{width:100%;height:100%;object-fit:cover;object-position:center 15%}
-  .hero.is-leaving .hero-photo-bg{transform:scale(1.1)}
+  .hero-ink-fill{position:absolute;inset:0;z-index:0;background:var(--ink);opacity:0;will-change:opacity}
   .hero-tag{
     position:absolute;left:40px;bottom:40px;z-index:2;
     font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;
     text-transform:uppercase;color:var(--ink);
-    transition:opacity .5s ease;
   }
-  .hero.is-leaving .hero-tag{opacity:0}
   .hero-name{
     position:relative;z-index:1;width:100%;text-align:center;
     font-family:var(--font-display);font-weight:800;text-transform:lowercase;
     letter-spacing:-.045em;line-height:.86;color:var(--ink);
     font-size:clamp(52px,12vw,190px);
     padding:0 40px 50px;
-    transition:opacity .6s ease, transform .8s cubic-bezier(.16,1,.3,1);
+    will-change:transform;
   }
-  .hero.is-leaving .hero-name{opacity:0;transform:scale(1.7)}
-  /* Tela preta por cima de tudo (foto + nome) — some o "corte" direto pro
-     Manifesto, que já é escuro, então o salto fica suave em vez de um
-     corte seco entre a foto clara e a seção escura. */
-  .hero-blackout{
-    position:absolute;inset:0;z-index:3;background:#000;
-    opacity:0;pointer-events:none;transition:opacity .75s ease;
-  }
-  .hero.is-leaving .hero-blackout{opacity:1}
 
   /* ============ MANIFESTO ============
      Única seção escura do site (referência: bloco ".mf" da larablazquez.com,
@@ -292,13 +282,16 @@
   /* Tela inteira (pedido dela, 23/12/2026): o manifesto ocupa 1 tela cheia
      e centraliza o texto nela, pra pessoa rolar da hero direto pra cá e
      já emendar com o Orçamento na sequência — sem sobra de espaço em
-     branco entre as seções. */
+     branco entre as seções. É também a seção revelada pelo zoom da hero
+     (ver JS) — por isso tem will-change aqui também, sem transition (o
+     GSAP controla opacity/scale/translateY direto por scrub). */
   .manifesto{
     position:relative;overflow:hidden;
     background:var(--dark-bg);color:var(--dark-ink);
     min-height:100vh;min-height:100svh;
     display:flex;align-items:center;
     padding:clamp(90px,14vw,160px) 0;text-align:center;
+    will-change:transform,opacity;
   }
   /* Vídeos de fundo: desfocados (blur) + overlay escuro por cima, só pra
      dar vida/movimento sutil sem brigar com o texto. Blur reduzido de

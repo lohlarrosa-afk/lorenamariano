@@ -24,6 +24,13 @@
 
 <link rel="stylesheet" href="styles.css" />
 
+<!-- GSAP + ScrollTrigger via CDN (pedido dela, 23/12/2026 — efeito "zoom
+     through text" na transição hero → manifesto). Site continua sem
+     build/npm: isso é só um <script> externo, igual as fontes do Google
+     acima. -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -107,23 +114,33 @@
      meio (versão de 29/10) — essa reconstrução troca o formato, a
      paleta e a fonte, não só ajusta cor.
 
-     Refeita em 23/12/2026, segunda vez no mesmo dia: a primeira refação
-     (position:sticky + zoom ligado ao progresso do scroll) resolveu a
-     sobreposição, mas ela queria um passo a mais — que ao primeiro gesto
-     de scroll, a troca de seção acontecesse sozinha: o nome dá o zoom e
-     some, a tela fica preta e a página já pula pra Manifesto sem a
-     pessoa precisar continuar rolando (igual larablazquez.com). Por isso
-     a hero virou disparo único por tempo (classe ".is-leaving", ver CSS
-     + JS "Hero: disparo automático pro manifesto"), não mais contínuo
-     por posição de scroll — não precisa mais do invólucro ".hero-stage"
-     nem de position:sticky. -->
+     Refeita em 23/12/2026, terceira vez no mesmo dia: as duas refações
+     anteriores (sticky contínuo, depois disparo único + tela preta) saem
+     de cena. Ela mandou um briefing técnico pedindo especificamente o
+     efeito "Scroll-Driven Typography Zoom Transition" da referência
+     (larablazquez.com) — a câmera avança sobre o texto até o nome virar
+     uma parede de tinta (a cor do texto, --ink #111111, é literalmente
+     igual ao fundo do Manifesto, --dark-bg #111111 — por isso não precisa
+     mais de nenhuma tela preta artificial: o próprio zoom já funde com o
+     Manifesto) e a seção seguinte é revelada por baixo, sincronizada,
+     enquanto a hero ainda está "pinada". Implementado com GSAP
+     ScrollTrigger (ver JS "Hero → Manifesto: zoom through text"), scroll
+     contínuo e reversível (rolar pra cima desfaz), com
+     prefers-reduced-motion respeitado de novo (pedido explícito desse
+     briefing — ver aviso na resposta). -->
 <section class="hero">
   <div class="hero-photo-bg">
     <img src="img/hero/hero-retrato-pb.jpg" alt="Retrato de Lorena Mariano, em preto e branco" />
   </div>
+  <!-- Preenchimento sólido (mesma cor --ink do texto e --dark-bg do
+       Manifesto): sobe de opacidade perto do fim do zoom pra garantir que
+       a tela fique completamente coberta nesse ponto, já que depender só
+       do desenho da letra em si (contando com os vãos/curvas de dentro
+       das letras, tipo o miolo do "o" ou do "a") deixava vazar o fundo
+       claro da hero nas bordas durante o zoom extremo — ver JS. -->
+  <div class="hero-ink-fill" aria-hidden="true"></div>
   <span class="hero-tag">// Design esportivo • Direção de arte • Identidade visual</span>
   <h1 class="hero-name">lorena mariano</h1>
-  <div class="hero-blackout" aria-hidden="true"></div>
 </section>
 
 <!-- ============ MANIFESTO ============
@@ -579,40 +596,64 @@
     }, { rootMargin: '-40px 0px 0px 0px' }).observe(sentinel);
   }
 
-  /* Hero: disparo automático pro manifesto (pedido dela, 23/12/2026,
-     segunda vez no mesmo dia — depois do zoom ligado ao scroll, ela
-     pediu um passo a mais: no primeiro gesto de scroll a seção já troca
-     sozinha, sem a pessoa precisar continuar rolando, igual
-     larablazquez.com). No primeiro "scroll" detectado enquanto ainda tá
-     no topo (perto da hero), a classe ".is-leaving" entra (CSS cuida do
-     zoom+sumiço do nome e do fade pra preto, ver ".hero-blackout") e,
-     pouco antes desse fade terminar, a página rola sozinha (scrollIntoView,
-     suave por causa do scroll-behavior:smooth do <html>) até o Manifesto.
-     Dispara só uma vez por "visita" ao topo: se a pessoa voltar pro topo
-     e rolar de novo, o efeito reseta e toca de novo. Sem gate de
-     "prefers-reduced-motion" (mesma escolha consciente dela em
-     23/12/2026: o efeito deve tocar sempre, pra todo mundo). */
-  var hero = document.querySelector('.hero');
+  /* Hero → Manifesto: "Scroll-Driven Typography Zoom Transition" (briefing
+     técnico dela, 23/12/2026, terceira versão no mesmo dia — referência:
+     larablazquez.com). GSAP ScrollTrigger pina a hero por 125vh de scroll
+     e, com scrub (o progresso da animação segue o scroll 1:1, pra frente
+     e pra trás), faz o nome "lorena mariano" crescer em escala até virar
+     uma parede da cor --ink (#111111 — igual ao --dark-bg do Manifesto,
+     de propósito: é o que funde o zoom com a seção escura sem precisar de
+     nenhum "flash" ou tela preta artificial) enquanto o Manifesto entra
+     por baixo (translateY + fade + leve scale) nos 10% finais do scroll
+     pinado. Ao terminar, o pin solta e o scroll normal continua a partir
+     do Manifesto, já na posição certa.
+     Respeita "prefers-reduced-motion" (pedido explícito desse briefing —
+     reverte a escolha de "tocar sempre" que valia pro efeito antigo da
+     hero; o vídeo de fundo do Manifesto, mais abaixo, continua sem gate,
+     já que o briefing só fala dessa transição). */
+  var heroEl = document.querySelector('.hero');
   var manifestoEl = document.querySelector('.manifesto');
-  if (hero && manifestoEl) {
-    var heroLaunched = window.scrollY > window.innerHeight * 0.9;
-    var heroLaunch = function(){
-      if (heroLaunched) return;
-      heroLaunched = true;
-      hero.classList.add('is-leaving');
-      setTimeout(function(){
-        manifestoEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 550);
-    };
-    var heroWatch = function(){
-      if (window.scrollY <= 1) {
-        heroLaunched = false;
-        hero.classList.remove('is-leaving');
-      } else if (!heroLaunched && window.scrollY < window.innerHeight * 0.9) {
-        heroLaunch();
+  if (heroEl && manifestoEl && !reduce && window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+    var heroNameEl = heroEl.querySelector('.hero-name');
+    var heroPhotoBgEl = heroEl.querySelector('.hero-photo-bg');
+    var heroTagEl = heroEl.querySelector('.hero-tag');
+    var heroInkFillEl = heroEl.querySelector('.hero-ink-fill');
+
+    /* Ponto de fuga do zoom: centro da própria composição do nome — é o
+       "centro da composição" que o briefing pede, recalculado sempre que
+       o layout muda (fonte carregada, resize) porque é só o centro do
+       próprio elemento, não um valor fixo em px. */
+    gsap.set(heroNameEl, { transformOrigin: '50% 50%' });
+
+    var heroTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: heroEl,
+        start: 'top top',
+        end: '+=125%',
+        scrub: 0.8,
+        pin: true,
+        pinType: 'transform',
+        anticipatePin: 1,
+        invalidateOnRefresh: true
       }
-    };
-    window.addEventListener('scroll', heroWatch, { passive: true });
+    });
+    heroTl
+      .to(heroTagEl, { opacity: 0, duration: 0.15, ease: 'none' }, 0)
+      .to(heroPhotoBgEl, { yPercent: 14, opacity: 0, duration: 0.7, ease: 'none' }, 0)
+      .to(heroNameEl, { scale: 1.2, duration: 0.3, ease: 'none' }, 0)
+      .to(heroNameEl, { scale: 12, duration: 0.4, ease: 'none' }, 0.3)
+      .to(heroNameEl, { scale: 100, duration: 0.2, ease: 'power1.in' }, 0.7)
+      .to(heroInkFillEl, { opacity: 1, duration: 0.35, ease: 'none' }, 0.5)
+      .fromTo(manifestoEl,
+        { yPercent: 100, opacity: 0, scale: 1.06 },
+        { yPercent: 0, opacity: 1, scale: 1, duration: 0.1, ease: 'none' },
+        0.9
+      );
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function(){ ScrollTrigger.refresh(); });
+    }
   }
 
   /* Manifesto: fundo em vídeo (pedido dela, 23/12/2026) — os 4 clipes (ver
