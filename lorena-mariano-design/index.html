@@ -107,27 +107,24 @@
      meio (versão de 29/10) — essa reconstrução troca o formato, a
      paleta e a fonte, não só ajusta cor.
 
-     Refeita em 23/12/2026 (ela reportou que o efeito antigo ficava
-     "travado" e as seções apareciam todas juntas/sobrepostas): o truque
-     antigo era position:relative + transform:translateY calculado via JS
-     pra simular um "pin", mas a hero nunca saía do fluxo do documento e
-     tinha z-index:5 — então ela continuava desenhada por cima do
-     Manifesto enquanto os dois apareciam na tela ao mesmo tempo. Agora
-     ".hero-stage" é um invólucro mais alto que a tela (ver CSS) e ".hero"
-     usa position:sticky dentro dele — o próprio navegador garante que,
-     assim que o invólucro acaba, a hero sai e a próxima seção entra sem
-     sobrepor nada. O nome "lorena mariano" dá um zoom e desaparece
-     conforme rola (ver JS "Hero: pin + zoom do nome"), do jeito que ela
-     pediu (referência: efeito de scroll da larablazquez.com). -->
-<div class="hero-stage">
+     Refeita em 23/12/2026, segunda vez no mesmo dia: a primeira refação
+     (position:sticky + zoom ligado ao progresso do scroll) resolveu a
+     sobreposição, mas ela queria um passo a mais — que ao primeiro gesto
+     de scroll, a troca de seção acontecesse sozinha: o nome dá o zoom e
+     some, a tela fica preta e a página já pula pra Manifesto sem a
+     pessoa precisar continuar rolando (igual larablazquez.com). Por isso
+     a hero virou disparo único por tempo (classe ".is-leaving", ver CSS
+     + JS "Hero: disparo automático pro manifesto"), não mais contínuo
+     por posição de scroll — não precisa mais do invólucro ".hero-stage"
+     nem de position:sticky. -->
 <section class="hero">
   <div class="hero-photo-bg">
     <img src="img/hero/hero-retrato-pb.jpg" alt="Retrato de Lorena Mariano, em preto e branco" />
   </div>
   <span class="hero-tag">// Design esportivo • Direção de arte • Identidade visual</span>
   <h1 class="hero-name">lorena mariano</h1>
+  <div class="hero-blackout" aria-hidden="true"></div>
 </section>
-</div>
 
 <!-- ============ MANIFESTO ============
      Nova em 07/12/2026: a referência tem uma seção preta de "afirmação"
@@ -582,49 +579,40 @@
     }, { rootMargin: '-40px 0px 0px 0px' }).observe(sentinel);
   }
 
-  /* Hero: pin + zoom do nome (refeito em 23/12/2026 — pedido dela depois
-     de reportar que o efeito antigo ficava "travado" e as seções
-     apareciam todas sobrepostas). ".hero-stage" é mais alto que a tela
-     (CSS: height:180vh) e ".hero" é position:sticky dentro dele — isso
-     sozinho já resolve a sobreposição: o navegador solta a hero exatamente
-     na borda de baixo do invólucro, sem precisar de JS pra esconder nada
-     nem de z-index acima das seções seguintes.
-     Progresso (0→1) = quanto já rolou dentro do invólucro, usado só pra
-     dar um zoom crescente + sumiço no nome "lorena mariano" (e um sumiço
-     mais rápido ainda no textinho "// Design esportivo...") — a sensação
-     de "a fonte vai se aproximando e some" que ela pediu, igual ao scroll
-     da larablazquez.com. Sem gate de "prefers-reduced-motion" (mesma
-     escolha consciente dela em 23/12/2026: o efeito deve tocar sempre,
-     pra todo mundo). */
-  var heroStage = document.querySelector('.hero-stage');
+  /* Hero: disparo automático pro manifesto (pedido dela, 23/12/2026,
+     segunda vez no mesmo dia — depois do zoom ligado ao scroll, ela
+     pediu um passo a mais: no primeiro gesto de scroll a seção já troca
+     sozinha, sem a pessoa precisar continuar rolando, igual
+     larablazquez.com). No primeiro "scroll" detectado enquanto ainda tá
+     no topo (perto da hero), a classe ".is-leaving" entra (CSS cuida do
+     zoom+sumiço do nome e do fade pra preto, ver ".hero-blackout") e,
+     pouco antes desse fade terminar, a página rola sozinha (scrollIntoView,
+     suave por causa do scroll-behavior:smooth do <html>) até o Manifesto.
+     Dispara só uma vez por "visita" ao topo: se a pessoa voltar pro topo
+     e rolar de novo, o efeito reseta e toca de novo. Sem gate de
+     "prefers-reduced-motion" (mesma escolha consciente dela em
+     23/12/2026: o efeito deve tocar sempre, pra todo mundo). */
   var hero = document.querySelector('.hero');
-  var heroName = document.querySelector('.hero-name');
-  var heroPhotoBg = document.querySelector('.hero-photo-bg');
-  var heroTag = document.querySelector('.hero-tag');
-  if (heroStage && hero && heroName) {
-    var heroTicking = false;
-    var heroFrame = function(){
-      heroTicking = false;
-      var vh = window.innerHeight;
-      var total = heroStage.offsetHeight - vh;
-      var scrolled = -heroStage.getBoundingClientRect().top;
-      var p = total > 0 ? Math.min(1, Math.max(0, scrolled / total)) : 0;
-      heroName.style.transform = 'scale(' + (1 + p * 1.6).toFixed(3) + ')';
-      /* Opacidade some exatamente em p=1 (de propósito — é o ponto em que
-         ".hero-stage" acaba e o sticky solta a hero): assim o nome já tá
-         invisível no exato frame em que o Manifesto aparece embaixo, sem
-         sobra de scroll "morto" com a hero ainda presa e sem texto (era
-         o que ela reportou em 23/12/2026). */
-      heroName.style.opacity = String(Math.max(0, 1 - p));
-      if (heroTag) heroTag.style.opacity = String(Math.max(0, 1 - p * 1.6));
-      if (heroPhotoBg) heroPhotoBg.style.transform = 'scale(' + (1 + p * 0.18).toFixed(3) + ')';
+  var manifestoEl = document.querySelector('.manifesto');
+  if (hero && manifestoEl) {
+    var heroLaunched = window.scrollY > window.innerHeight * 0.9;
+    var heroLaunch = function(){
+      if (heroLaunched) return;
+      heroLaunched = true;
+      hero.classList.add('is-leaving');
+      setTimeout(function(){
+        manifestoEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 550);
     };
-    var heroOnScroll = function(){
-      if (!heroTicking) { heroTicking = true; requestAnimationFrame(heroFrame); }
+    var heroWatch = function(){
+      if (window.scrollY <= 1) {
+        heroLaunched = false;
+        hero.classList.remove('is-leaving');
+      } else if (!heroLaunched && window.scrollY < window.innerHeight * 0.9) {
+        heroLaunch();
+      }
     };
-    window.addEventListener('scroll', heroOnScroll, { passive: true });
-    window.addEventListener('resize', heroOnScroll);
-    heroFrame();
+    window.addEventListener('scroll', heroWatch, { passive: true });
   }
 
   /* Manifesto: fundo em vídeo (pedido dela, 23/12/2026) — os 4 clipes (ver
