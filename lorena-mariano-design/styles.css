@@ -295,10 +295,12 @@
     display:flex;align-items:center;
     padding:clamp(90px,14vw,160px) 0;text-align:center;
   }
-  /* Vídeos de fundo: bem desfocados (blur) + overlay escuro por cima, só
-     pra dar vida/movimento sutil sem brigar com o texto. transform:scale
-     evita a borda transparente que o blur deixaria nas margens do vídeo.
-     Um de cada vez visível (.is-active) — a troca é feita pelo JS. */
+  /* Vídeos de fundo: desfocados (blur) + overlay escuro por cima, só pra
+     dar vida/movimento sutil sem brigar com o texto. Blur reduzido de
+     32px pra 14px (pedido dela, 23/12/2026 — o anterior apagava demais
+     o vídeo). transform:scale evita a borda transparente que o blur
+     deixaria nas margens do vídeo. Um de cada vez visível (.is-active)
+     — a troca é feita pelo JS. */
   .mf-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
   .mf-bg::after{
     content:"";position:absolute;inset:0;
@@ -306,7 +308,7 @@
   }
   .mf-bg-video{
     position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-    transform:scale(1.15);filter:blur(32px);
+    transform:scale(1.15);filter:blur(14px);
     opacity:0;transition:opacity 1.1s ease;
   }
   .mf-bg-video.is-active{opacity:1}
