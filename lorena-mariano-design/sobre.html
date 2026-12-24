@@ -32,10 +32,10 @@
     <a href="index.html" class="logo" aria-label="Lorena Mariano, início">lm</a>
     <div class="nav-actions">
       <button class="pill-btn" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
-        Menu<span class="pill-dot" aria-hidden="true"></span>
+        <span class="rt">Menu</span><span class="pill-dot" aria-hidden="true"></span>
       </button>
       <a href="index.html#orcamento" class="pill-btn pill-btn-dark">
-        Orçamento
+        <span class="rt">Orçamento</span>
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span>
       </a>
     </div>
@@ -45,20 +45,30 @@
 <nav class="nav-links" id="navLinks" aria-label="Principal">
   <div class="wrap nav-links-top">
     <span class="logo" aria-hidden="true">lm</span>
-    <button class="pill-btn" id="burgerClose" aria-label="Fechar menu">Fechar</button>
+    <button class="pill-btn" id="burgerClose" aria-label="Fechar menu"><span class="rt">Fechar</span></button>
   </div>
-  <div class="wrap nav-links-body">
-    <div class="nav-links-list">
-      <a href="index.html">Início</a>
-      <a href="cases.html">Cases</a>
-      <a href="index.html#servicos">Serviços</a>
-      <a href="index.html#sobre">Sobre</a>
-      <a href="index.html#orcamento">Orçamento</a>
-      <a href="index.html#contato">Contato</a>
+  <div class="nav-links-body">
+    <div class="nav-links-media" aria-hidden="true">
+      <div class="nav-links-media-img is-active" data-key="inicio" style="background-image:url('img/hero/hero-retrato-pb.jpg')"></div>
+      <div class="nav-links-media-img" data-key="cases" style="background-image:url('img/cases/atletico-maringaense-novo-manto-2026.jpg')"></div>
+      <div class="nav-links-media-img" data-key="servicos" style="background-image:url('img/hero/14-qualidade-4-anos.jpg')"></div>
+      <div class="nav-links-media-img" data-key="sobre" style="background-image:url('img/sobre-lorena.jpg')"></div>
+      <div class="nav-links-media-img" data-key="orcamento" style="background-image:url('img/hero/01-prancheta.jpg')"></div>
+      <div class="nav-links-media-img" data-key="contato" style="background-image:url('img/hero/03-abraco-time.jpg')"></div>
     </div>
-    <div class="nav-links-bottom">
-      <a href="https://instagram.com/lorenamariano" target="_blank" rel="noopener">Instagram ↗</a>
-      <a href="https://wa.me/5544999707173" target="_blank" rel="noopener">WhatsApp ↗</a>
+    <div class="nav-links-panel">
+      <div class="nav-links-list">
+        <a href="index.html" data-nav-key="inicio"><span class="rt">Início</span></a>
+        <a href="cases.html" data-nav-key="cases"><span class="rt">Cases</span></a>
+        <a href="index.html#servicos" data-nav-key="servicos"><span class="rt">Serviços</span></a>
+        <a href="index.html#sobre" data-nav-key="sobre"><span class="rt">Sobre</span></a>
+        <a href="index.html#orcamento" data-nav-key="orcamento"><span class="rt">Orçamento</span></a>
+        <a href="index.html#contato" data-nav-key="contato"><span class="rt">Contato</span></a>
+      </div>
+      <div class="nav-links-bottom">
+        <a href="https://instagram.com/lorenamariano" target="_blank" rel="noopener"><span class="rt">Instagram</span> ↗</a>
+        <a href="https://wa.me/5544999707173" target="_blank" rel="noopener"><span class="rt">WhatsApp</span> ↗</a>
+      </div>
     </div>
   </div>
 </nav>
@@ -163,11 +173,11 @@
 
       <div class="foot-col">
         <h3 class="label">Navegação</h3>
-        <a href="index.html">Início</a>
-        <a href="cases.html">Cases</a>
-        <a href="index.html#servicos">Serviços</a>
-        <a href="index.html#sobre">Sobre</a>
-        <a href="index.html#orcamento">Peça um orçamento</a>
+        <a href="index.html"><span class="rt">Início</span></a>
+        <a href="cases.html"><span class="rt">Cases</span></a>
+        <a href="index.html#servicos"><span class="rt">Serviços</span></a>
+        <a href="index.html#sobre"><span class="rt">Sobre</span></a>
+        <a href="index.html#orcamento"><span class="rt">Peça um orçamento</span></a>
       </div>
 
       <div class="foot-col">
@@ -185,6 +195,9 @@
   </div>
 </footer>
 
+<script src="js/rolling-text.js"></script>
+<script src="js/nav-menu.js"></script>
+<script src="js/custom-cursor.js"></script>
 <script>
 (function(){
   'use strict';
@@ -200,28 +213,9 @@
     }, { rootMargin: '-40px 0px 0px 0px' }).observe(sentinel);
   }
 
-  /* Menu overlay (tela cheia) */
-  var burger = document.getElementById('burger');
-  var burgerClose = document.getElementById('burgerClose');
-  var navLinks = document.getElementById('navLinks');
-  if (burger && navLinks) {
-    var setMenu = function(open){
-      navLinks.classList.toggle('open', open);
-      burger.setAttribute('aria-expanded', String(open));
-    };
-    burger.addEventListener('click', function(){
-      setMenu(burger.getAttribute('aria-expanded') !== 'true');
-    });
-    if (burgerClose) {
-      burgerClose.addEventListener('click', function(){ setMenu(false); });
-    }
-    navLinks.querySelectorAll('a').forEach(function(a){
-      a.addEventListener('click', function(){ setMenu(false); });
-    });
-    document.addEventListener('keydown', function(e){
-      if (e.key === 'Escape') setMenu(false);
-    });
-  }
+  /* Menu overlay (tela cheia): abrir/fechar, troca de foto por hover/foco
+     e focus-trap agora moram em js/nav-menu.js (compartilhado com
+     index.html e cases.html). */
 
   /* Entrada dos blocos ao entrar na viewport.
      Motivo: hierarquia, o conteúdo aparece na ordem em que deve ser lido. */

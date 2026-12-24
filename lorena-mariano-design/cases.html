@@ -32,10 +32,10 @@
     <a href="index.html" class="logo" aria-label="Lorena Mariano, início">lm</a>
     <div class="nav-actions">
       <button class="pill-btn" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
-        Menu<span class="pill-dot" aria-hidden="true"></span>
+        <span class="rt">Menu</span><span class="pill-dot" aria-hidden="true"></span>
       </button>
       <a href="index.html#orcamento" class="pill-btn pill-btn-dark">
-        Orçamento
+        <span class="rt">Orçamento</span>
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span>
       </a>
     </div>
@@ -45,20 +45,30 @@
 <nav class="nav-links" id="navLinks" aria-label="Principal">
   <div class="wrap nav-links-top">
     <span class="logo" aria-hidden="true">lm</span>
-    <button class="pill-btn" id="burgerClose" aria-label="Fechar menu">Fechar</button>
+    <button class="pill-btn" id="burgerClose" aria-label="Fechar menu"><span class="rt">Fechar</span></button>
   </div>
-  <div class="wrap nav-links-body">
-    <div class="nav-links-list">
-      <a href="index.html">Início</a>
-      <a href="cases.html">Cases</a>
-      <a href="index.html#servicos">Serviços</a>
-      <a href="index.html#sobre">Sobre</a>
-      <a href="index.html#orcamento">Orçamento</a>
-      <a href="index.html#contato">Contato</a>
+  <div class="nav-links-body">
+    <div class="nav-links-media" aria-hidden="true">
+      <div class="nav-links-media-img is-active" data-key="inicio" style="background-image:url('img/hero/hero-retrato-pb.jpg')"></div>
+      <div class="nav-links-media-img" data-key="cases" style="background-image:url('img/cases/atletico-maringaense-novo-manto-2026.jpg')"></div>
+      <div class="nav-links-media-img" data-key="servicos" style="background-image:url('img/hero/14-qualidade-4-anos.jpg')"></div>
+      <div class="nav-links-media-img" data-key="sobre" style="background-image:url('img/sobre-lorena.jpg')"></div>
+      <div class="nav-links-media-img" data-key="orcamento" style="background-image:url('img/hero/01-prancheta.jpg')"></div>
+      <div class="nav-links-media-img" data-key="contato" style="background-image:url('img/hero/03-abraco-time.jpg')"></div>
     </div>
-    <div class="nav-links-bottom">
-      <a href="https://instagram.com/lorenamariano" target="_blank" rel="noopener">Instagram ↗</a>
-      <a href="https://wa.me/5544999707173" target="_blank" rel="noopener">WhatsApp ↗</a>
+    <div class="nav-links-panel">
+      <div class="nav-links-list">
+        <a href="index.html" data-nav-key="inicio"><span class="rt">Início</span></a>
+        <a href="cases.html" data-nav-key="cases"><span class="rt">Cases</span></a>
+        <a href="index.html#servicos" data-nav-key="servicos"><span class="rt">Serviços</span></a>
+        <a href="index.html#sobre" data-nav-key="sobre"><span class="rt">Sobre</span></a>
+        <a href="index.html#orcamento" data-nav-key="orcamento"><span class="rt">Orçamento</span></a>
+        <a href="index.html#contato" data-nav-key="contato"><span class="rt">Contato</span></a>
+      </div>
+      <div class="nav-links-bottom">
+        <a href="https://instagram.com/lorenamariano" target="_blank" rel="noopener"><span class="rt">Instagram</span> ↗</a>
+        <a href="https://wa.me/5544999707173" target="_blank" rel="noopener"><span class="rt">WhatsApp</span> ↗</a>
+      </div>
     </div>
   </div>
 </nav>
@@ -82,13 +92,24 @@
          aqui). Pra adicionar um caso novo ou preencher "O desafio" e
          "Resultado/impacto" que ainda faltam nos três atuais, edite só
          este arquivo. -->
-    <div class="case-grid">
+    <!-- Cada case ganhou um botão-gatilho (".case-trigger") em volta da
+         imagem, pra abrir a galeria em tela cheia (lightbox lá embaixo,
+         antes do footer). Nome do cliente e campos (hoje só "O que foi
+         feito" — "O desafio"/"Resultado" ainda não existem, ver nota no
+         topo) são lidos do próprio card pelo JS, não duplicados aqui. -->
+    <div class="case-grid" id="caseGrid">
       <article class="case reveal">
-        <div class="case-img">
-          <img class="vintage-photo" src="img/hero/14-qualidade-4-anos.jpg"
-               alt="Peça de aniversário de quatro anos do Qualidade Fut7"
-               width="720" height="960" loading="lazy" />
-        </div>
+        <button class="case-trigger" type="button" data-case-index="0" aria-haspopup="dialog" aria-label="Ver peça do Qualidade Fut7 em tela cheia">
+          <div class="case-img">
+            <img class="vintage-photo" src="img/hero/14-qualidade-4-anos.jpg"
+                 alt="Peça de aniversário de quatro anos do Qualidade Fut7"
+                 width="720" height="960" loading="lazy" />
+            <span class="case-img-overlay" aria-hidden="true">
+              <span class="case-img-name">Qualidade Fut7</span>
+              <span class="case-img-arrow">Ver <span class="case-img-arrow-glyph">↗</span></span>
+            </span>
+          </div>
+        </button>
         <div class="case-body">
           <h3 class="case-client">Qualidade Fut7</h3>
           <p class="case-field"><span class="case-label">O que foi feito</span>Peça comemorativa para os 4 anos do projeto.</p>
@@ -96,11 +117,17 @@
       </article>
 
       <article class="case reveal">
-        <div class="case-img">
-          <img class="vintage-photo" src="img/hero/15-treinador-recompensa.jpg"
-               alt="Peça com depoimento do treinador do Atlético Maringaense"
-               width="720" height="960" loading="lazy" />
-        </div>
+        <button class="case-trigger" type="button" data-case-index="1" aria-haspopup="dialog" aria-label="Ver peça do Atlético Maringaense (depoimento do treinador) em tela cheia">
+          <div class="case-img">
+            <img class="vintage-photo" src="img/hero/15-treinador-recompensa.jpg"
+                 alt="Peça com depoimento do treinador do Atlético Maringaense"
+                 width="720" height="960" loading="lazy" />
+            <span class="case-img-overlay" aria-hidden="true">
+              <span class="case-img-name">Atlético Maringaense</span>
+              <span class="case-img-arrow">Ver <span class="case-img-arrow-glyph">↗</span></span>
+            </span>
+          </div>
+        </button>
         <div class="case-body">
           <h3 class="case-client">Atlético Maringaense</h3>
           <p class="case-field"><span class="case-label">O que foi feito</span>Peça de depoimento do treinador, celebrando a evolução do elenco.</p>
@@ -108,11 +135,17 @@
       </article>
 
       <article class="case reveal">
-        <div class="case-img">
-          <img class="vintage-photo" src="img/cases/atletico-maringaense-novo-manto-2026.jpg"
-               alt="Anúncio do novo uniforme 2026 do Atlético Maringaense de Fut7, com o patrocinador Nova Arena"
-               width="720" height="960" loading="lazy" />
-        </div>
+        <button class="case-trigger" type="button" data-case-index="2" aria-haspopup="dialog" aria-label="Ver peça do novo manto 2026 do Atlético Maringaense em tela cheia">
+          <div class="case-img">
+            <img class="vintage-photo" src="img/cases/atletico-maringaense-novo-manto-2026.jpg"
+                 alt="Anúncio do novo uniforme 2026 do Atlético Maringaense de Fut7, com o patrocinador Nova Arena"
+                 width="720" height="960" loading="lazy" />
+            <span class="case-img-overlay" aria-hidden="true">
+              <span class="case-img-name">Atlético Maringaense</span>
+              <span class="case-img-arrow">Ver <span class="case-img-arrow-glyph">↗</span></span>
+            </span>
+          </div>
+        </button>
         <div class="case-body">
           <h3 class="case-client">Atlético Maringaense</h3>
           <p class="case-field"><span class="case-label">O que foi feito</span>Peça de anúncio do novo manto (uniforme) 2026 do clube.</p>
@@ -128,6 +161,33 @@
     </div>
   </div>
 </section>
+
+<!-- ============ CASES: LIGHTBOX ============
+     Uma galeria em tela cheia só, preenchida pelo JS com o conteúdo real
+     de cada ".case" clicado (imagem sem o filtro ".vintage-photo", nome
+     e os mesmos campos do card — nunca texto inventado). Abre com
+     View Transitions API (morph automático do card pra tela cheia e de
+     volta, sem GSAP) quando o navegador suporta e sem "prefers-reduced-
+     motion"; fora disso abre/fecha direto, sem o morph, mas continua
+     funcionando. -->
+<div class="case-lightbox" id="caseLightbox" aria-hidden="true">
+  <div class="case-lightbox-backdrop" data-case-close></div>
+  <button class="case-lightbox-close" type="button" data-case-close>
+    <span class="rt">Fechar</span>
+  </button>
+  <button class="case-lightbox-nav case-lightbox-prev" type="button" aria-label="Case anterior">←</button>
+  <button class="case-lightbox-nav case-lightbox-next" type="button" aria-label="Próximo case">→</button>
+  <div class="case-lightbox-dialog" role="dialog" aria-modal="true" aria-label="Case em destaque">
+    <div class="case-lightbox-art">
+      <img id="caseLightboxImg" src="" alt="" />
+    </div>
+    <div class="case-lightbox-info">
+      <span class="case-lightbox-index" id="caseLightboxIndex"></span>
+      <h3 class="case-lightbox-client" id="caseLightboxClient"></h3>
+      <div id="caseLightboxFields"></div>
+    </div>
+  </div>
+</div>
 </main>
 
 <!-- ============ FOOTER ============ -->
@@ -154,11 +214,11 @@
 
       <div class="foot-col">
         <h3 class="label">Navegação</h3>
-        <a href="index.html">Início</a>
-        <a href="cases.html">Cases</a>
-        <a href="index.html#servicos">Serviços</a>
-        <a href="index.html#sobre">Sobre</a>
-        <a href="index.html#orcamento">Peça um orçamento</a>
+        <a href="index.html"><span class="rt">Início</span></a>
+        <a href="cases.html"><span class="rt">Cases</span></a>
+        <a href="index.html#servicos"><span class="rt">Serviços</span></a>
+        <a href="index.html#sobre"><span class="rt">Sobre</span></a>
+        <a href="index.html#orcamento"><span class="rt">Peça um orçamento</span></a>
       </div>
 
       <div class="foot-col">
@@ -176,6 +236,9 @@
   </div>
 </footer>
 
+<script src="js/rolling-text.js"></script>
+<script src="js/nav-menu.js"></script>
+<script src="js/custom-cursor.js"></script>
 <script>
 (function(){
   'use strict';
@@ -189,27 +252,9 @@
     }, { rootMargin: '-40px 0px 0px 0px' }).observe(sentinel);
   }
 
-  var burger = document.getElementById('burger');
-  var burgerClose = document.getElementById('burgerClose');
-  var navLinks = document.getElementById('navLinks');
-  if (burger && navLinks) {
-    var setMenu = function(open){
-      navLinks.classList.toggle('open', open);
-      burger.setAttribute('aria-expanded', String(open));
-    };
-    burger.addEventListener('click', function(){
-      setMenu(burger.getAttribute('aria-expanded') !== 'true');
-    });
-    if (burgerClose) {
-      burgerClose.addEventListener('click', function(){ setMenu(false); });
-    }
-    navLinks.querySelectorAll('a').forEach(function(a){
-      a.addEventListener('click', function(){ setMenu(false); });
-    });
-    document.addEventListener('keydown', function(e){
-      if (e.key === 'Escape') setMenu(false);
-    });
-  }
+  /* Menu overlay (tela cheia): abrir/fechar, troca de foto por hover/foco
+     e focus-trap agora moram em js/nav-menu.js (compartilhado com
+     index.html e sobre.html). */
 
   var revealables = document.querySelectorAll('.reveal');
   if (reduce || !('IntersectionObserver' in window)) {
@@ -224,6 +269,171 @@
       el.style.transitionDelay = ((i % 3) * 0.07) + 's';
       io.observe(el);
     });
+  }
+  /* Stagger próprio dos cards de case (0.1s entre eles, pedido no
+     briefing — a regra acima já cuida da entrada deles, isso só refina
+     o atraso específico da grade). */
+  document.querySelectorAll('.case.reveal').forEach(function(el, i){
+    el.style.transitionDelay = (i * 0.1) + 's';
+  });
+
+  /* ============ CASES: galeria interativa ============
+     Hover: destaca a imagem sob o cursor, esmaece as outras, revela nome
+     + seta "Ver" (classes postas aqui, estilos em styles.css). Clique
+     abre a mesma arte em tela cheia (".case-lightbox"), com morph via
+     View Transitions API quando o navegador suporta e sem movimento
+     reduzido — fora isso, abre/fecha direto (sem o morph, mas funciona
+     igual). Nome, imagem (sem o filtro vintage) e campos (só o que já
+     existe no card — "O desafio"/"Resultado" ainda não existem, ver
+     nota no HTML) são lidos do próprio DOM a cada abertura. */
+  var caseGrid = document.getElementById('caseGrid');
+  var cases = Array.prototype.slice.call(document.querySelectorAll('.case'));
+  var triggers = Array.prototype.slice.call(document.querySelectorAll('.case-trigger'));
+  var lightbox = document.getElementById('caseLightbox');
+
+  if (caseGrid && cases.length && triggers.length && lightbox) {
+    triggers.forEach(function(btn){
+      var card = btn.closest('.case');
+      btn.addEventListener('mouseenter', function(){
+        caseGrid.classList.add('has-hover');
+        cases.forEach(function(c){ c.classList.toggle('is-hovered', c === card); });
+      });
+      btn.addEventListener('focus', function(){
+        caseGrid.classList.add('has-hover');
+        cases.forEach(function(c){ c.classList.toggle('is-hovered', c === card); });
+      });
+    });
+    caseGrid.addEventListener('mouseleave', function(){
+      caseGrid.classList.remove('has-hover');
+      cases.forEach(function(c){ c.classList.remove('is-hovered'); });
+    });
+    caseGrid.addEventListener('focusout', function(e){
+      if (!caseGrid.contains(e.relatedTarget)) {
+        caseGrid.classList.remove('has-hover');
+        cases.forEach(function(c){ c.classList.remove('is-hovered'); });
+      }
+    });
+
+    var lightboxImg = document.getElementById('caseLightboxImg');
+    var lightboxClient = document.getElementById('caseLightboxClient');
+    var lightboxFields = document.getElementById('caseLightboxFields');
+    var lightboxIndex = document.getElementById('caseLightboxIndex');
+    var lightboxArt = lightbox.querySelector('.case-lightbox-art');
+    var prevBtn = lightbox.querySelector('.case-lightbox-prev');
+    var nextBtn = lightbox.querySelector('.case-lightbox-next');
+    var VT_NAME = 'case-art';
+    var currentIndex = -1;
+    var lastFocused = null;
+
+    var fillLightbox = function(index){
+      var card = cases[index];
+      var img = card.querySelector('.case-img img');
+      var fieldEls = card.querySelectorAll('.case-field');
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightboxClient.textContent = card.querySelector('.case-client').textContent.trim();
+      lightboxFields.innerHTML = Array.prototype.map.call(fieldEls, function(f){
+        return '<p class="case-lightbox-field">' + f.innerHTML + '</p>';
+      }).join('');
+      lightboxIndex.textContent = (index + 1) + ' / ' + cases.length;
+      currentIndex = index;
+    };
+
+    var openLightbox = function(index){
+      var sourceImg = cases[index].querySelector('.case-img img');
+      lastFocused = document.activeElement;
+
+      var doOpen = function(){
+        fillLightbox(index);
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        window.setTimeout(function(){ lightbox.querySelector('.case-lightbox-close').focus(); }, 50);
+      };
+
+      if (!reduce && document.startViewTransition) {
+        sourceImg.style.viewTransitionName = VT_NAME;
+        document.startViewTransition(function(){
+          doOpen();
+          sourceImg.style.viewTransitionName = '';
+          lightboxImg.style.viewTransitionName = VT_NAME;
+        });
+      } else {
+        doOpen();
+      }
+    };
+
+    var closeLightbox = function(){
+      if (!lightbox.classList.contains('open')) return;
+      var sourceImg = currentIndex > -1 ? cases[currentIndex].querySelector('.case-img img') : null;
+
+      var doClose = function(){
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+      };
+
+      if (!reduce && document.startViewTransition && sourceImg) {
+        document.startViewTransition(function(){
+          doClose();
+          lightboxImg.style.viewTransitionName = '';
+          sourceImg.style.viewTransitionName = VT_NAME;
+          window.setTimeout(function(){ sourceImg.style.viewTransitionName = ''; }, 600);
+        });
+      } else {
+        doClose();
+      }
+    };
+
+    var goTo = function(delta){
+      if (currentIndex === -1) return;
+      var next = (currentIndex + delta + cases.length) % cases.length;
+      if (!reduce && document.startViewTransition) {
+        document.startViewTransition(function(){ fillLightbox(next); });
+      } else {
+        fillLightbox(next);
+      }
+    };
+
+    triggers.forEach(function(btn, i){
+      btn.addEventListener('click', function(){ openLightbox(i); });
+    });
+    lightbox.querySelectorAll('[data-case-close]').forEach(function(el){
+      el.addEventListener('click', closeLightbox);
+    });
+    if (prevBtn) prevBtn.addEventListener('click', function(){ goTo(-1); });
+    if (nextBtn) nextBtn.addEventListener('click', function(){ goTo(1); });
+
+    document.addEventListener('keydown', function(e){
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') { closeLightbox(); return; }
+      if (e.key === 'ArrowLeft') { goTo(-1); return; }
+      if (e.key === 'ArrowRight') { goTo(1); return; }
+      if (e.key === 'Tab') {
+        var focusables = lightbox.querySelectorAll('a[href], button:not([disabled])');
+        if (!focusables.length) return;
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+
+    /* Swipe no mobile (sem hover, mesma navegação prev/next). */
+    var touchStartX = null;
+    if (lightboxArt) {
+      lightboxArt.addEventListener('touchstart', function(e){
+        touchStartX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      lightboxArt.addEventListener('touchend', function(e){
+        if (touchStartX === null) return;
+        var dx = e.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(dx) < 40) return;
+        goTo(dx < 0 ? 1 : -1);
+      }, { passive: true });
+    }
   }
 })();
 </script>

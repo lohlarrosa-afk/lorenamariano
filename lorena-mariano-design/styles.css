@@ -84,6 +84,126 @@
     overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
   }
 
+  /* ============ TRANSIÇÃO ENTRE PÁGINAS ============
+     View Transitions API nativa para navegação entre documentos (pedido
+     dela, 23/12/2026 — "sem virar SPA", só suavizar a troca entre
+     index/cases/sobre). A regra "@view-transition" abaixo é a única
+     coisa que liga esse recurso: ela precisa estar presente no CSS das
+     DUAS páginas envolvidas (a que sai e a que entra) pra o navegador
+     aceitar fazer a transição — como styles.css é compartilhado pelas
+     três páginas, isso já cobre todas as combinações de uma vez. Onde o
+     navegador não suporta (Firefox hoje) ou a navegação não se
+     qualifica (link cross-origin, nova aba, download, reload), ele
+     simplesmente navega do jeito normal — não precisa de JS de
+     fallback nenhum, URLs/âncoras/forms/voltar-avançar continuam
+     funcionando exatamente como sempre funcionaram.
+     Por padrão o navegador faz um crossfade simples entre um "print" da
+     página antiga e um da nova — como os layouts das 3 páginas não são
+     idênticos (header muda, mas o resto não), um crossfade puro dava
+     uma cara de dupla exposição. Troquei por um fade SEQUENCIAL (a
+     antiga some primeiro, só depois a nova aparece) com --bg (o fundo
+     claro do próprio site) por trás dos dois prints, aplicado no
+     ::view-transition-image-pair — então no instante entre uma página
+     sumir e a outra aparecer, quem aparece é o fundo do site, nunca um
+     flash branco. "backwards" no fade-in é necessário pra manter
+     opacity:0 durante o animation-delay (senão a página nova ficaria
+     visível por baixo da antiga, voltando pro efeito de dupla
+     exposição que eu queria evitar). Tempo total ~0,6s. */
+  @view-transition{
+    navigation: auto;
+  }
+  ::view-transition-image-pair(root){
+    background:var(--bg);
+  }
+  ::view-transition-old(root){
+    animation: pt-fade-out .32s cubic-bezier(.16,1,.3,1) forwards;
+  }
+  ::view-transition-new(root){
+    animation: pt-fade-in .32s cubic-bezier(.16,1,.3,1) .28s backwards;
+  }
+  @keyframes pt-fade-out{ to{ opacity:0 } }
+  @keyframes pt-fade-in{ from{ opacity:0 } }
+  @media (prefers-reduced-motion: reduce){
+    ::view-transition-group(root),
+    ::view-transition-old(root),
+    ::view-transition-new(root){
+      animation:none !important;
+    }
+  }
+
+  /* ============ ROLLING TEXT HOVER ============
+     Componente reutilizável (pedido dela, 23/12/2026 — evolução das
+     animações, referência larablazquez.com), ver js/rolling-text.js: o
+     JS troca o texto de qualquer "<span class='rt'>" por uma cópia por
+     caractere, cada uma dentro de uma máscara (overflow:hidden) com duas
+     linhas empilhadas (uma visível, outra logo abaixo, fora da máscara).
+     Aqui só troca o transform das duas no hover/focus do link/botão que
+     contém o ".rt" — como as duas recebem o mesmo translateY(-100%), a
+     de cima sai por cima enquanto a de baixo entra no lugar dela, dando
+     a sensação de "rolar". atraso (transition-delay) por caractere é
+     escrito inline pelo JS, não aqui. */
+  .rt-visual{display:inline-block}
+  .rt-mask{display:inline-block;overflow:hidden;position:relative;vertical-align:top}
+  .rt-line{display:block;transition:transform .42s cubic-bezier(.65,0,.35,1)}
+  .rt-line-2{position:absolute;top:100%;left:0;width:100%}
+  a:hover .rt-line, button:hover .rt-line,
+  a:focus-visible .rt-line, button:focus-visible .rt-line{transform:translateY(-100%)}
+  @media (prefers-reduced-motion: reduce){
+    .rt-line{transition:none}
+  }
+
+  /* ============ CURSOR CUSTOMIZADO ============
+     Só liga em telas com mouse de verdade — ver js/custom-cursor.js, que
+     decide isso uma vez no carregamento (sem touch, sem "movimento
+     reduzido") e só então injeta o elemento ".cc" e marca
+     "has-custom-cursor" no <html>. Se essa classe não aparecer (JS não
+     rodou, erro, touch, movimento reduzido), nada aqui tem efeito e o
+     cursor do sistema continua normal — por isso "cursor:none" só vale
+     junto com ".has-custom-cursor", nunca sozinho.
+     Um elemento só que troca de tamanho conforme o alvo sob o mouse:
+     ponto de 8px por padrão, anel de 36px sobre links/botões/labels,
+     selo de 75px com "VER ↗" sobre os cases (".case-trigger") e
+     "ARRASTE" sobre qualquer elemento com data-cursor="drag" (gancho
+     pronto pra um futuro carrossel arrastável — nenhum existe ainda no
+     site). Campos de texto (input/textarea/select) viram uma barrinha
+     no lugar do ponto, pra não ficar sem nenhum indicador de "dá pra
+     digitar aqui". Inércia (seguir o mouse com atraso) é feita a mão
+     via requestAnimationFrame no JS, não GSAP — cases.html e sobre.html
+     não carregam GSAP, então isso fica consistente nas 3 páginas. */
+  .has-custom-cursor, .has-custom-cursor *{cursor:none !important}
+  .cc{
+    position:fixed;top:0;left:0;width:8px;height:8px;
+    margin-left:-4px;margin-top:-4px;border-radius:50%;
+    background:var(--accent);pointer-events:none;z-index:9999;
+    display:flex;align-items:center;justify-content:center;
+    transform:translate3d(-100px,-100px,0);
+    transition:width .28s cubic-bezier(.16,1,.3,1),height .28s cubic-bezier(.16,1,.3,1),
+      margin .28s cubic-bezier(.16,1,.3,1),background-color .2s ease,
+      border-color .2s ease,opacity .2s ease;
+  }
+  .cc.is-hidden{opacity:0}
+  .cc-label{
+    font-family:var(--font-mono);font-size:11px;font-weight:500;
+    letter-spacing:.06em;text-transform:uppercase;
+    color:var(--accent-ink);opacity:0;transition:opacity .18s ease;
+    white-space:nowrap;
+  }
+  .cc.is-link{
+    width:36px;height:36px;margin-left:-18px;margin-top:-18px;
+    background:transparent;border:1.5px solid var(--accent);
+  }
+  .cc.is-project,
+  .cc.is-drag{
+    width:75px;height:75px;margin-left:-37.5px;margin-top:-37.5px;
+    background:var(--accent);
+  }
+  .cc.is-project .cc-label,
+  .cc.is-drag .cc-label{opacity:1}
+  .cc.is-text{
+    width:2px;height:22px;margin-left:-1px;margin-top:-11px;
+    border-radius:1px;background:var(--accent);
+  }
+
   /* ============ GRÃO (estética grunge) ============
      Uma camada fixa, por cima de tudo, que não recebe clique nem é lida
      por leitor de tela. Dá o ar de filme/papel velho sem precisar de
@@ -210,28 +330,59 @@
      Reconstruído em 07/12/2026 no modelo da referência: a lista de
      links não fica mais solta no cabeçalho — vira um overlay de tela
      cheia que abre/fecha com o mesmo JS que já existia pro menu mobile
-     (só deixou de ser exclusivo de tela estreita). */
+     (só deixou de ser exclusivo de tela estreita).
+
+     Redesenhado em 23/12/2026 (briefing "Menu com image hover reveal"):
+     o corpo do overlay virou duas áreas — ~65% foto à esquerda
+     (".nav-links-media", uma foto por item, trocada por hover/foco) e
+     ~35% a lista de links à direita (".nav-links-panel", o que antes
+     era ".nav-links-body" sozinho). "visibility" some do fluxo de foco/
+     clique só depois que o slide termina de fechar (bloqueia interação
+     com o overlay oculto sem precisar de JS extra); o JS (js/nav-menu.js)
+     cuida da troca de foto, do destaque do item ativo e do focus-trap. */
   .nav-links{
     position:fixed;inset:0;z-index:150;background:var(--bg);
     display:flex;flex-direction:column;
-    transform:translateY(-100%);transition:transform .5s cubic-bezier(.16,1,.3,1);
+    transform:translateY(-100%);visibility:hidden;
+    transition:transform .5s cubic-bezier(.16,1,.3,1), visibility 0s linear .5s;
     overflow-y:auto;
   }
-  .nav-links.open{transform:none}
+  .nav-links.open{
+    transform:none;visibility:visible;
+    transition:transform .5s cubic-bezier(.16,1,.3,1), visibility 0s linear 0s;
+  }
   .nav-links-top{
     display:flex;align-items:center;justify-content:space-between;
     padding-top:18px;
   }
-  .nav-links-body{
-    flex:1;display:flex;flex-direction:column;justify-content:center;
-    gap:clamp(32px,6vw,64px);padding:40px 0 60px;
+  .nav-links-body{flex:1;display:flex;overflow:hidden}
+  .nav-links-media{
+    position:relative;flex:0 0 65%;overflow:hidden;background:var(--dark-bg);
+    clip-path:inset(0 100% 0 0);transition:clip-path .7s cubic-bezier(.16,1,.3,1);
+  }
+  .nav-links.open .nav-links-media{clip-path:inset(0 0 0 0)}
+  .nav-links-media-img{
+    position:absolute;inset:0;background-size:cover;background-position:center;
+    opacity:0;transform:scale(1.08);
+    transition:opacity .45s ease, transform .9s cubic-bezier(.16,1,.3,1);
+  }
+  .nav-links-media-img.is-active{opacity:1;transform:scale(1)}
+  .nav-links-panel{
+    flex:0 0 35%;min-width:280px;display:flex;flex-direction:column;justify-content:center;
+    gap:clamp(32px,6vw,64px);padding:40px clamp(24px,4vw,56px) 60px;
   }
   .nav-links-list{display:flex;flex-direction:column;gap:4px}
   .nav-links-list a{
     font-family:var(--font-display);font-weight:800;text-transform:lowercase;
-    font-size:clamp(40px,8vw,88px);line-height:1.04;letter-spacing:-.02em;
-    color:var(--ink);transition:color .2s ease;
+    font-size:clamp(32px,4.4vw,56px);line-height:1.08;letter-spacing:-.02em;
+    color:var(--ink);opacity:0;transform:translateY(18px);
+    transition:color .2s ease, opacity .2s ease;
   }
+  .nav-links.open .nav-links-list a{
+    opacity:1;transform:none;
+    transition:color .2s ease, opacity .5s ease, transform .5s cubic-bezier(.16,1,.3,1);
+  }
+  .nav-links.open .nav-links-list a.is-dim{opacity:.35}
   .nav-links-list a:hover{color:var(--muted)}
   .nav-links-bottom{display:flex;gap:28px;flex-wrap:wrap}
   .nav-links-bottom a{
@@ -239,6 +390,10 @@
     text-transform:uppercase;color:var(--muted);transition:color .2s ease;
   }
   .nav-links-bottom a:hover{color:var(--ink)}
+  @media(max-width:960px){
+    .nav-links-media{display:none}
+    .nav-links-panel{flex:1;min-width:0;padding:32px 24px 48px}
+  }
 
   /* ============ HERO ============
      Reconstruída em 07/12/2026 no modelo de larablazquez.com: foto cheia
@@ -274,6 +429,46 @@
     font-size:clamp(52px,12vw,190px);
     padding:0 40px 50px;
     will-change:transform;
+  }
+  /* Letra por letra (pedido dela, 23/12/2026 — animação de entrada): cada
+     caractere mora numa máscara (overflow:hidden) e só o span de dentro
+     (".hn-char") se move — o GSAP de entrada anima só esse "elemento
+     interno", nunca ".hero-name" (o elemento externo, que só o zoom do
+     scroll toca). ".hn-letters" é decorativo (aria-hidden); o <h1> tem o
+     texto de verdade no aria-label, pra leitor de tela não pegar letra
+     por letra. */
+  .hn-letters{display:inline-block}
+  .hn-mask{display:inline-block;overflow:hidden;vertical-align:top}
+  .hn-char{display:inline-block;will-change:transform}
+  /* O "m" de "mariano" é o ponto de fuga do zoom (ver JS) — a marcação
+     fica na máscara (que não se move durante a entrada), não no span que
+     desliza, pra posição medida não variar enquanto a letra ainda está
+     entrando. */
+
+  /* Cases + indicador de scroll (pedido dela, 23/12/2026): compõe com a
+     ".hero-tag" já existente, mesma linha de base (bottom:40px) —
+     tag à esquerda, indicador ao centro, Cases à direita. Os três saem
+     de cena assim que o scroll começa (ver JS, mesmo grupo da ".hero-tag"). */
+  .hero-cases{
+    position:absolute;right:40px;bottom:40px;z-index:2;
+    display:inline-flex;align-items:center;gap:6px;
+    font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;
+    text-transform:uppercase;color:var(--ink);
+  }
+  .hero-scroll-cue{
+    position:absolute;left:50%;bottom:40px;z-index:2;
+    transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    font-family:var(--font-mono);font-size:11px;letter-spacing:.04em;
+    text-transform:uppercase;color:var(--muted);
+  }
+  .hero-scroll-cue-arrow{display:block;animation:heroScrollBounce 1.6s ease-in-out infinite}
+  @keyframes heroScrollBounce{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(6px)}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .hero-scroll-cue-arrow{animation:none}
   }
 
   /* ============ MANIFESTO ============
@@ -326,6 +521,13 @@
     max-width:900px;margin:0 auto;
   }
   .mf-text .accent-word{color:var(--dark-ink)}
+  /* Uma palavra por ".mf-word" (ver JS "ZOOM DE SCROLL"): sem opacity/
+     transform aqui no CSS de propósito — o estado escondido (opacity:0,
+     y:15px) é escrito via gsap.set só quando a animação de fato vai
+     rodar (!reduce). Assim, sem GSAP/ScrollTrigger ou com movimento
+     reduzido, a palavra já nasce visível, sem depender de nenhum JS
+     rodar pra "desemperrar" o texto. */
+  .mf-word{display:inline-block}
   .mf-sig{
     display:block;margin-top:clamp(28px,4vw,48px);
     font-family:var(--font-mono);font-size:13px;letter-spacing:.04em;
@@ -432,11 +634,46 @@
     .svc-row-desc{grid-column:3;grid-row:1}
   }
 
-  /* ============ CASES ============ */
+  /* ============ CASES ============
+     Galeria interativa (briefing 23/12/2026): hover dá destaque à imagem
+     sob o cursor e esmaece as outras (".case-grid.has-hover", classes
+     postas pelo JS — ver <script> no fim do arquivo), revela o nome do
+     projeto + seta "Ver ↗" por cima da própria foto, e um clique abre a
+     galeria em tela cheia (".case-lightbox" mais abaixo). */
   .case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:8px}
   .case{border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;background:var(--surface-2)}
-  .case-img{aspect-ratio:4/3;background:var(--surface)}
-  .case-img img{width:100%;height:100%;object-fit:cover}
+  .case-trigger{
+    display:block;width:100%;border:0;margin:0;padding:0;background:none;
+    font:inherit;color:inherit;text-align:inherit;cursor:pointer;
+  }
+  .case-img{position:relative;aspect-ratio:4/3;background:var(--surface);overflow:hidden}
+  .case-img img{
+    width:100%;height:100%;object-fit:cover;
+    transition:transform .4s cubic-bezier(.16,1,.3,1), opacity .4s ease;
+  }
+  .case-grid.has-hover .case:not(.is-hovered) .case-img img{opacity:.18}
+  .case-grid.has-hover .case.is-hovered .case-img img{transform:scale(1.03)}
+  .case-img-overlay{
+    position:absolute;inset:0;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;
+    gap:12px;padding:18px 20px;opacity:0;transition:opacity .4s ease;
+    background:linear-gradient(to top, rgba(17,17,17,.6), transparent 60%);
+  }
+  .case.is-hovered .case-img-overlay{opacity:1}
+  .case-img-name{
+    font-family:var(--font-sans);font-weight:700;font-size:15px;
+    color:#fff;letter-spacing:-.01em;
+  }
+  .case-img-arrow{
+    display:inline-flex;align-items:center;gap:6px;color:#fff;flex:0 0 auto;
+    font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;
+  }
+  .case-img-arrow-glyph{display:inline-block;transition:transform .3s ease}
+  .case.is-hovered .case-img-arrow-glyph{transform:translate(2px,-2px)}
+  .case.reveal{
+    clip-path:inset(0 0 18% 0);
+    transition:opacity .7s ease, transform .7s cubic-bezier(.16,1,.3,1), clip-path .7s cubic-bezier(.16,1,.3,1);
+  }
+  .case.reveal.in{clip-path:inset(0 0 0% 0)}
   .case-body{padding:26px 28px 30px}
   .case-client{
     display:block;font-family:var(--font-sans);font-weight:800;
@@ -447,6 +684,69 @@
   .case-label{
     display:block;font-family:var(--font-sans);font-weight:700;font-size:10.5px;
     letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin-bottom:4px;
+  }
+
+  /* ---- Lightbox ---- */
+  .case-lightbox{
+    position:fixed;inset:0;z-index:300;
+    display:flex;align-items:center;justify-content:center;padding:clamp(24px,6vw,64px);
+    visibility:hidden;opacity:0;
+    transition:opacity .35s ease, visibility 0s linear .35s;
+  }
+  .case-lightbox.open{
+    visibility:visible;opacity:1;
+    transition:opacity .35s ease, visibility 0s linear 0s;
+  }
+  .case-lightbox-backdrop{
+    position:absolute;inset:0;background:rgba(5,5,8,.92);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  }
+  .case-lightbox-dialog{
+    position:relative;z-index:1;max-width:min(92vw,820px);max-height:92vh;
+    display:flex;flex-direction:column;align-items:center;gap:22px;
+  }
+  .case-lightbox-art{
+    position:relative;max-width:100%;max-height:68vh;
+    border-radius:var(--radius-lg);overflow:hidden;line-height:0;background:#000;
+  }
+  .case-lightbox-art img{display:block;max-width:100%;max-height:68vh;width:auto;height:auto}
+  .case-lightbox-info{text-align:center;color:#fff;max-width:60ch}
+  .case-lightbox-index{
+    font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;
+    color:rgba(255,255,255,.55);text-transform:uppercase;
+  }
+  .case-lightbox-client{font-family:var(--font-sans);font-weight:800;font-size:22px;margin-top:10px;letter-spacing:-.01em}
+  .case-lightbox-field{font-family:var(--font-mono);font-size:14px;line-height:1.6;color:rgba(255,255,255,.75);margin-top:10px}
+  .case-lightbox-field:first-of-type{margin-top:12px}
+  .case-lightbox-field .case-label{color:#fff}
+  .case-lightbox-close{
+    position:fixed;top:22px;right:28px;z-index:2;
+    display:inline-flex;align-items:center;gap:9px;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);
+    border-radius:100px;padding:11px 20px;cursor:pointer;color:#fff;
+    font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;
+    transition:border-color .2s ease, background .2s ease;
+  }
+  .case-lightbox-close:hover{border-color:rgba(255,255,255,.5)}
+  .case-lightbox-nav{
+    position:fixed;top:50%;transform:translateY(-50%);z-index:2;
+    width:48px;height:48px;border-radius:50%;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff;
+    display:inline-flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;
+    transition:border-color .2s ease, background .2s ease;
+  }
+  .case-lightbox-nav:hover{border-color:rgba(255,255,255,.5)}
+  .case-lightbox-prev{left:clamp(14px,3vw,40px)}
+  .case-lightbox-next{right:clamp(14px,3vw,40px)}
+  @media(max-width:700px){
+    .case-lightbox-nav{width:40px;height:40px;font-size:16px}
+    .case-lightbox-close{top:16px;right:16px;padding:9px 16px}
+  }
+  /* Nome só definido dinamicamente (JS) no elemento de origem/destino
+     certo a cada abertura/fechamento — ver comentário no <script>. */
+  ::view-transition-group(case-art){animation-duration:.5s;animation-timing-function:cubic-bezier(.16,1,.3,1)}
+  @media(prefers-reduced-motion:reduce){
+    ::view-transition-group(case-art){animation:none !important}
   }
 
   /* ============ EU VIVO O ESPORTE ============
